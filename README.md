@@ -140,23 +140,39 @@ La red llamada `GND` (o `ground`, `0`, `VSS`) se traduce al nodo SPICE `0`.
 
 ## Motor lógico 74XX (extensión)
 
-`DigitalEngine` evalua circuitos combinacionales puros con compuertas
-`logic.not`, `logic.and`, `logic.or`, `logic.xor`, `logic.nand` y `logic.nor`
-(hasta convergencia, máximo 1000 iteraciones). `sim_run` detecta este tipo de
-circuito y publica los niveles como vectores `v(red)`, de modo que `probe_read`
-y el resource `circuit/state` funcionan igual que con SPICE.
+`DigitalEngine` evalúa circuitos combinacionales con compuertas
+`logic.not`, `logic.and`, `logic.or`, `logic.xor`, `logic.nand` y `logic.nor`.
+Dos modos:
+
+- `run()`: punto fijo, útil para verificación lógica rápida.
+- `run_timed()`: **eventos discretos con retardos de propagación**. Cada
+  compuerta tiene `delay_ns` (por defecto 10 ns en TTL, 50 ns en CMOS). Las
+  entradas pueden llevar un `schedule` (`t_s`/`t_ms`/`t_us`/`t_ns` + `voltage`)
+  para barrer valores en el tiempo. Produce formas de onda escalonadas.
+
+`MixedSignalCoordinator` inyecta esas ondas en el netlist SPICE como fuentes
+PWL con resistencia de salida de 25 Ω, usando niveles eléctricos reales según
+`logic_family` (`TTL_5V` → 3.5/0.2 V, `CMOS_5V` → 5/0 V). Así se pueden medir
+cargas reales: LEDs con resistencias de 330 Ω y divisores 1 kΩ/2.2 kΩ hacia el
+ESP32. `sim_run` elige automáticamente esta ruta cuando hay compuertas.
 
 Ejemplo real: el decodificador **BCD → 7 segmentos con 8 chips 74LS** del
-repositorio `digital-design` (29 compuertas, 33 componentes, 34 redes):
+repositorio `digital-design` (29 compuertas + 7 LEDs + 14 resistencias):
 
 ```bash
 build/mcp-server/freelectronic-mcp < examples/mcp_bcd_7seg_session.jsonl
 # DIP 0101 → segmentos encendidos: acdfg (dígito 5)
+# ESP_A..G (divisores 1k/2.2k) → ~3.26 V en los segmentos encendidos
 ```
 
-La prueba `DigitalTest.BcdToSevenSegmentDecoderMatchesTruthTable` construye el
-mismo cableado vía tools MCP y verifica los **10 dígitos** contra la tabla de
-verdad de `project/verificar_decodificador.py`.
+Pruebas incluidas:
+- `DigitalTest.BcdToSevenSegmentDecoderMatchesTruthTable`: construye el cableado
+  vía tools MCP y verifica los **10 dígitos** contra la tabla de verdad de
+  `project/verificar_decodificador.py`.
+- `DigitalTest.ScheduledInputsAndPropagationDelay`: comprueba retardo de 50 ns
+  y niveles TTL 3.5/0.2 V.
+- `DigitalTest.AnalogLoadsAndEsp32DividerFromRealCircuit`: valida LEDs, corriente
+  y divisores del ESP32 sobre el circuito real (`examples/bcd_7seg.circuit.json`).
 
 ## Co-simulación MCU (Sprint 3)
 

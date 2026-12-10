@@ -137,14 +137,23 @@ ESTADO: COMPLETADO. GUI Qt6 con QGraphicsView, render de componentes/redes/LEDs,
 ## 10. Extensión: motor lógico 74XX
 
 Tras los 4 sprints se añadió `DigitalEngine` (`core/include/freelectronic/digital_engine.hpp`)
-para circuitos combinacionales puros (`logic.not`, `logic.and`, `logic.or`,
+para circuitos combinacionales (`logic.not`, `logic.and`, `logic.or`,
 `logic.xor`, `logic.nand`, `logic.nor`), integrado en `sim_run` como ruta alternativa
 a SPICE y expuesto a `probe_read` mediante vectores `v(red)` sintéticos.
 
+Segunda iteración: `run_timed()` implementa **eventos discretos con retardos de
+propagación** (`delay_ns` por compuerta) y agendas de entrada (`schedule`), con
+niveles eléctricos por familia lógica (TTL 3.5/0.2 V, CMOS 5/0 V).
+`MixedSignalCoordinator` inyecta las ondas digitales en SPICE como fuentes PWL con
+resistencia interna de 25 Ω, permitiendo medir LEDs de 330 Ω y divisores
+1 kΩ/2.2 kΩ hacia el ESP32.
+
 Validación realizada con el circuito complejo de `Repos/digital-design`:
-decodificador BCD → 7 segmentos con 8 integrados 74LS (29 compuertas), verificado
-para los 10 dígitos. Artefactos: `examples/bcd_7seg.circuit.json`,
-`examples/mcp_bcd_7seg_session.jsonl` y `tests/digital_tests.cpp`.
+decodificador BCD → 7 segmentos con 8 integrados 74LS (29 compuertas, 7 LEDs y
+14 resistencias), verificado para los 10 dígitos; los divisores entregan ~3.26 V
+en los segmentos encendidos. Artefactos: `examples/bcd_7seg.circuit.json`,
+`examples/mcp_bcd_7seg_session.jsonl` y `tests/digital_tests.cpp`
+(30 pruebas en verde con SPICE, 20 sin SPICE).
 
 ---
 
