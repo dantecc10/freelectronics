@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
+
+# Resolución de dependencias idéntica en todas las plataformas:
+#   1. Si se usa vcpkg (toolchain o CMAKE_PREFIX_PATH), se consumen paquetes instalados.
+#   2. En su defecto, FetchContent descarga versiones fijadas (modo manifiesto vcpkg.json
+#      sigue siendo la fuente de verdad para CI).
+#   3. libngspice se carga dinámicamente en tiempo de ejecución; aquí solo se localiza
+#      la librería compartida y su cabecera pública para compilar el wrapper.
+
+include(FetchContent)
+
+find_package(nlohmann_json 3.11 QUIET)
+if(NOT nlohmann_json_FOUND AND FREELECTRON_USE_FETCHCONTENT)
+    message(STATUS "nlohmann_json no encontrado; obteniendo con FetchContent")
+    FetchContent_Declare(nlohmann_json
+        URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+        URL_HASH SHA256=d6c65aca6b1ed68e7a182f4757257b107ae403032760ed6ef121c9d55e81757d
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    )
+    FetchContent_MakeAvailable(nlohmann_json)
+elseif(NOT nlohmann_json_FOUND)
+    message(FATAL_ERROR "Se requiere nlohmann_json 3.11+ o habilitar FREELECTRON_USE_FETCHCONTENT")
+endif()
+
+if(FREELECTRON_BUILD_TESTS)
+    find_package(GTest QUIET)
+    if(NOT GTest_FOUND AND FREELECTRON_USE_FETCHCONTENT)
+        message(STATUS "GTest no encontrado; obteniendo con FetchContent")
+        FetchContent_Declare(googletest
+            URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz
+            URL_HASH SHA256=7b42b4d6ed48810c5362c265a17faebe90dc2373c885e5216439d37927f02926
+            DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+        )
+        set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+        set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+        FetchContent_MakeAvailable(googletest)
+    elseif(NOT GTest_FOUND)
+        message(FATAL_ERROR "Se requiere GTest o habilitar FREELECTRON_USE_FETCHCONTENT")
+    endif()
+endif()
+
+find_path(NGSPICE_INCLUDE_DIR
+    NAMES ngspice/sharedspice.h
+    HINTS ${CMAKE_PREFIX_PATH}
+    PATH_SUFFIXES include
+)
+find_library(NGSPICE_LIBRARY
+    NAMES ngspice
+    HINTS ${CMAKE_PREFIX_PATH}
+    PATH_SUFFIXES lib lib/x86_64-linux-gnu
+)
+if(NOT NGSPICE_INCLUDE_DIR OR NOT NGSPICE_LIBRARY)
+    message(FATAL_ERROR
+        "No se encontró libngspice (Headers y librería compartida).\n"
+        "  Linux: sudo apt install libngspice0-dev  o  -DCMAKE_PREFIX_PATH=<prefix>\n"
+        "  Windows/macOS: instalar ngspice y pasar -DCMAKE_PREFIX_PATH=<prefix>")
+endif()
+message(STATUS "libngspice: ${NGSPICE_LIBRARY}")

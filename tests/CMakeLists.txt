@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
+
+add_executable(freelectronic-tests
+    circuit_tests.cpp
+    netlist_tests.cpp
+    spice_engine_tests.cpp
+)
+
+target_link_libraries(freelectronic-tests
+    PRIVATE freelectronic::core GTest::gtest_main
+)
+
+target_compile_definitions(freelectronic-tests PRIVATE
+    FREELECTRON_TEST_NGSPICE_LIBRARY="${NGSPICE_LIBRARY}"
+)
+
+target_compile_options(freelectronic-tests PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic>
+    $<$<CXX_COMPILER_ID:MSVC>:/W4>
+)
+
+include(GoogleTest)
+gtest_discover_tests(freelectronic-tests)
