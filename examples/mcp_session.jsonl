@@ -1,0 +1,14 @@
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+{"jsonrpc":"2.0","id":3,"method":"resources/list","params":{}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"project_load_or_create","arguments":{"path":"./build/blink_divider.circuit.json","create_if_missing":true}}}
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"component_upsert","arguments":{"id":"V1","type":"dc_source","params":{"voltage":5.0}}}}
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"component_upsert","arguments":{"id":"R1","type":"resistor","params":{"ohms":1000}}}}
+{"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"component_upsert","arguments":{"id":"R2","type":"resistor","params":{"ohms":3000}}}}
+{"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"net_connect","arguments":{"net_name":"VCC","pins":["V1.pos","R1.1"]}}}
+{"jsonrpc":"2.0","id":9,"method":"tools/call","params":{"name":"net_connect","arguments":{"net_name":"GND","pins":["V1.neg","R2.2"]}}}
+{"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"net_connect","arguments":{"net_name":"MID","pins":["R1.2","R2.1"]}}}
+{"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"sim_run","arguments":{"duration_ms":1}}}
+{"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"probe_read","arguments":{"target":"MID","window_ms":0.1}}}
+{"jsonrpc":"2.0","id":13,"method":"resources/read","params":{"uri":"freelectronic://circuit/state"}}
+{"jsonrpc":"2.0","id":14,"method":"resources/read","params":{"uri":"freelectronic://catalog/components"}}
