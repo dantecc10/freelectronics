@@ -3,6 +3,7 @@
 
 set(FREELECTRON_TEST_SOURCES
     circuit_tests.cpp
+    digital_tests.cpp
     netlist_tests.cpp
     mcp_tests.cpp
 )
