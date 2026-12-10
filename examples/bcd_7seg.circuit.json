@@ -1,0 +1,617 @@
+{
+  "generator": "freelectronic",
+  "schema_version": "1.0.0",
+  "metadata": {
+    "name": "bcd_7seg_74ls",
+    "sim_settings": {
+      "step_us": 1.0,
+      "logic_family": "TTL_5V"
+    }
+  },
+  "components": [
+    {
+      "id": "D",
+      "type": "dc_source",
+      "params": {
+        "voltage": 0.0
+      },
+      "ui": {
+        "x": 50,
+        "y": 100
+      }
+    },
+    {
+      "id": "C",
+      "type": "dc_source",
+      "params": {
+        "voltage": 5.0
+      },
+      "ui": {
+        "x": 50,
+        "y": 160
+      }
+    },
+    {
+      "id": "B",
+      "type": "dc_source",
+      "params": {
+        "voltage": 0.0
+      },
+      "ui": {
+        "x": 50,
+        "y": 220
+      }
+    },
+    {
+      "id": "A",
+      "type": "dc_source",
+      "params": {
+        "voltage": 5.0
+      },
+      "ui": {
+        "x": 50,
+        "y": 280
+      }
+    },
+    {
+      "id": "U1N1",
+      "type": "logic.not",
+      "params": {},
+      "ui": {
+        "x": 250,
+        "y": 50
+      }
+    },
+    {
+      "id": "U1N2",
+      "type": "logic.not",
+      "params": {},
+      "ui": {
+        "x": 400,
+        "y": 50
+      }
+    },
+    {
+      "id": "U1N3",
+      "type": "logic.not",
+      "params": {},
+      "ui": {
+        "x": 550,
+        "y": 50
+      }
+    },
+    {
+      "id": "U1N4",
+      "type": "logic.not",
+      "params": {},
+      "ui": {
+        "x": 700,
+        "y": 50
+      }
+    },
+    {
+      "id": "U1N5",
+      "type": "logic.not",
+      "params": {},
+      "ui": {
+        "x": 850,
+        "y": 50
+      }
+    },
+    {
+      "id": "U8X1",
+      "type": "logic.xor",
+      "params": {},
+      "ui": {
+        "x": 1000,
+        "y": 50
+      }
+    },
+    {
+      "id": "U8X2",
+      "type": "logic.xor",
+      "params": {},
+      "ui": {
+        "x": 250,
+        "y": 140
+      }
+    },
+    {
+      "id": "U8X3",
+      "type": "logic.xor",
+      "params": {},
+      "ui": {
+        "x": 400,
+        "y": 140
+      }
+    },
+    {
+      "id": "U2A1",
+      "type": "logic.and",
+      "params": {},
+      "ui": {
+        "x": 550,
+        "y": 140
+      }
+    },
+    {
+      "id": "U2A2",
+      "type": "logic.and",
+      "params": {},
+      "ui": {
+        "x": 700,
+        "y": 140
+      }
+    },
+    {
+      "id": "U2A3",
+      "type": "logic.and",
+      "params": {},
+      "ui": {
+        "x": 850,
+        "y": 140
+      }
+    },
+    {
+      "id": "U2A4",
+      "type": "logic.and",
+      "params": {},
+      "ui": {
+        "x": 1000,
+        "y": 140
+      }
+    },
+    {
+      "id": "U3A1",
+      "type": "logic.and",
+      "params": {},
+      "ui": {
+        "x": 250,
+        "y": 230
+      }
+    },
+    {
+      "id": "U3A2",
+      "type": "logic.and",
+      "params": {},
+      "ui": {
+        "x": 400,
+        "y": 230
+      }
+    },
+    {
+      "id": "U3A3",
+      "type": "logic.and",
+      "params": {},
+      "ui": {
+        "x": 550,
+        "y": 230
+      }
+    },
+    {
+      "id": "U4O1",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 700,
+        "y": 230
+      }
+    },
+    {
+      "id": "U4O2",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 850,
+        "y": 230
+      }
+    },
+    {
+      "id": "U4O3",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 1000,
+        "y": 230
+      }
+    },
+    {
+      "id": "U4O4",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 250,
+        "y": 320
+      }
+    },
+    {
+      "id": "U5O1",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 400,
+        "y": 320
+      }
+    },
+    {
+      "id": "U5O2",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 550,
+        "y": 320
+      }
+    },
+    {
+      "id": "U5O3",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 700,
+        "y": 320
+      }
+    },
+    {
+      "id": "U5O4",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 850,
+        "y": 320
+      }
+    },
+    {
+      "id": "U6O1",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 1000,
+        "y": 320
+      }
+    },
+    {
+      "id": "U6O2",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 250,
+        "y": 410
+      }
+    },
+    {
+      "id": "U6O3",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 400,
+        "y": 410
+      }
+    },
+    {
+      "id": "U6O4",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 550,
+        "y": 410
+      }
+    },
+    {
+      "id": "U7O1",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 700,
+        "y": 410
+      }
+    },
+    {
+      "id": "U7O2",
+      "type": "logic.or",
+      "params": {},
+      "ui": {
+        "x": 850,
+        "y": 410
+      }
+    }
+  ],
+  "nets": [
+    {
+      "name": "D",
+      "pins": [
+        "D.pos",
+        "U4O1.a",
+        "U5O3.a",
+        "U6O2.a",
+        "U7O1.a"
+      ]
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "D.neg",
+        "C.neg",
+        "B.neg",
+        "A.neg"
+      ]
+    },
+    {
+      "name": "C",
+      "pins": [
+        "C.pos",
+        "U1N1.a",
+        "U8X1.a",
+        "U8X3.a",
+        "U2A4.a",
+        "U3A3.a",
+        "U4O4.a"
+      ]
+    },
+    {
+      "name": "B",
+      "pins": [
+        "B.pos",
+        "U1N2.a",
+        "U8X2.a",
+        "U8X3.b",
+        "U2A2.b",
+        "U2A3.a",
+        "U4O1.b"
+      ]
+    },
+    {
+      "name": "A",
+      "pins": [
+        "A.pos",
+        "U1N3.a",
+        "U8X1.b",
+        "U8X2.b",
+        "U3A1.b",
+        "U5O1.b"
+      ]
+    },
+    {
+      "name": "~C",
+      "pins": [
+        "U1N1.y",
+        "U2A1.a",
+        "U2A2.a",
+        "U4O3.a"
+      ]
+    },
+    {
+      "name": "~B",
+      "pins": [
+        "U1N2.y",
+        "U2A4.b",
+        "U3A2.a",
+        "U4O4.b"
+      ]
+    },
+    {
+      "name": "~A",
+      "pins": [
+        "U1N3.y",
+        "U2A1.b",
+        "U2A3.b",
+        "U3A2.b",
+        "U3A3.b"
+      ]
+    },
+    {
+      "name": "X1_RAW",
+      "pins": [
+        "U1N4.a",
+        "U8X1.y"
+      ]
+    },
+    {
+      "name": "X1",
+      "pins": [
+        "U1N4.y",
+        "U4O2.b"
+      ]
+    },
+    {
+      "name": "X2_RAW",
+      "pins": [
+        "U1N5.a",
+        "U8X2.y"
+      ]
+    },
+    {
+      "name": "X2",
+      "pins": [
+        "U1N5.y",
+        "U4O3.b"
+      ]
+    },
+    {
+      "name": "X3",
+      "pins": [
+        "U8X3.y",
+        "U7O1.b"
+      ]
+    },
+    {
+      "name": "P1",
+      "pins": [
+        "U2A1.y",
+        "U5O2.a"
+      ]
+    },
+    {
+      "name": "P2",
+      "pins": [
+        "U2A2.y",
+        "U5O4.a"
+      ]
+    },
+    {
+      "name": "P3",
+      "pins": [
+        "U2A3.y",
+        "U5O2.b",
+        "U7O2.b"
+      ]
+    },
+    {
+      "name": "P4",
+      "pins": [
+        "U2A4.y",
+        "U3A1.a",
+        "U6O3.a"
+      ]
+    },
+    {
+      "name": "P5",
+      "pins": [
+        "U3A1.y",
+        "U5O4.b"
+      ]
+    },
+    {
+      "name": "P6",
+      "pins": [
+        "U3A2.y",
+        "U6O2.b"
+      ]
+    },
+    {
+      "name": "P7",
+      "pins": [
+        "U3A3.y",
+        "U6O3.b"
+      ]
+    },
+    {
+      "name": "T1",
+      "pins": [
+        "U4O1.y",
+        "U4O2.a"
+      ]
+    },
+    {
+      "name": "SEG_A",
+      "pins": [
+        "U4O2.y"
+      ]
+    },
+    {
+      "name": "SEG_B",
+      "pins": [
+        "U4O3.y"
+      ]
+    },
+    {
+      "name": "T2",
+      "pins": [
+        "U4O4.y",
+        "U5O1.a"
+      ]
+    },
+    {
+      "name": "SEG_C",
+      "pins": [
+        "U5O1.y"
+      ]
+    },
+    {
+      "name": "SEG_E",
+      "pins": [
+        "U5O2.y",
+        "U5O3.b"
+      ]
+    },
+    {
+      "name": "T3",
+      "pins": [
+        "U5O3.y",
+        "U6O1.a"
+      ]
+    },
+    {
+      "name": "T4",
+      "pins": [
+        "U5O4.y",
+        "U6O1.b"
+      ]
+    },
+    {
+      "name": "SEG_D",
+      "pins": [
+        "U6O1.y"
+      ]
+    },
+    {
+      "name": "T5",
+      "pins": [
+        "U6O2.y",
+        "U6O4.a"
+      ]
+    },
+    {
+      "name": "T6",
+      "pins": [
+        "U6O3.y",
+        "U6O4.b"
+      ]
+    },
+    {
+      "name": "SEG_F",
+      "pins": [
+        "U6O4.y"
+      ]
+    },
+    {
+      "name": "T7",
+      "pins": [
+        "U7O1.y",
+        "U7O2.a"
+      ]
+    },
+    {
+      "name": "SEG_G",
+      "pins": [
+        "U7O2.y"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "id": "P_a",
+      "target": "SEG_A",
+      "type": "digital"
+    },
+    {
+      "id": "P_b",
+      "target": "SEG_B",
+      "type": "digital"
+    },
+    {
+      "id": "P_c",
+      "target": "SEG_C",
+      "type": "digital"
+    },
+    {
+      "id": "P_d",
+      "target": "SEG_D",
+      "type": "digital"
+    },
+    {
+      "id": "P_e",
+      "target": "SEG_E",
+      "type": "digital"
+    },
+    {
+      "id": "P_f",
+      "target": "SEG_F",
+      "type": "digital"
+    },
+    {
+      "id": "P_g",
+      "target": "SEG_G",
+      "type": "digital"
+    }
+  ]
+}
