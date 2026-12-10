@@ -1,0 +1,108 @@
+{
+  "generator": "freelectronic",
+  "schema_version": "1.0.0",
+  "title": "freelectronic component catalog",
+  "description": "Esquema declarativo de componentes soportados, pines exactos y parámetros físicos válidos.",
+  "components": {
+    "dc_source": {
+      "description": "Fuente de voltaje continua ideal.",
+      "pins": ["pos", "neg"],
+      "params": {
+        "voltage": { "type": "number", "description": "Voltaje en voltios", "default": 5.0 }
+      },
+      "required": ["voltage"]
+    },
+    "voltage_source": {
+      "description": "Alias de dc_source.",
+      "pins": ["pos", "neg"],
+      "params": {
+        "voltage": { "type": "number", "description": "Voltaje en voltios", "default": 5.0 }
+      },
+      "required": ["voltage"]
+    },
+    "pulse_source": {
+      "description": "Fuente de pulso cuadrado (SPICE PULSE).",
+      "pins": ["pos", "neg"],
+      "params": {
+        "v1": { "type": "number", "description": "Nivel bajo en voltios" },
+        "v2": { "type": "number", "description": "Nivel alto en voltios" },
+        "delay": { "type": "number", "description": "Retardo en segundos", "default": 0.0 },
+        "rise": { "type": "number", "description": "Tiempo de subida en segundos", "default": 1e-9 },
+        "fall": { "type": "number", "description": "Tiempo de bajada en segundos", "default": 1e-9 },
+        "width": { "type": "number", "description": "Ancho de pulso en segundos", "default": 0.001 },
+        "period": { "type": "number", "description": "Período en segundos", "default": 0.002 }
+      },
+      "required": ["v1", "v2"]
+    },
+    "sin_source": {
+      "description": "Fuente senoidal (SPICE SIN).",
+      "pins": ["pos", "neg"],
+      "params": {
+        "amplitude": { "type": "number", "description": "Amplitud en voltios" },
+        "offset": { "type": "number", "description": "Offset DC en voltios", "default": 0.0 },
+        "frequency": { "type": "number", "description": "Frecuencia en herzios", "default": 1000.0 }
+      },
+      "required": ["amplitude"]
+    },
+    "resistor": {
+      "description": "Resistor ideal.",
+      "pins": ["1", "2"],
+      "params": {
+        "ohms": { "type": "number", "description": "Resistencia en ohmios", "minimum": 0 }
+      },
+      "required": ["ohms"]
+    },
+    "capacitor": {
+      "description": "Condensador ideal.",
+      "pins": ["1", "2"],
+      "params": {
+        "farads": { "type": "number", "description": "Capacitancia en faradios", "minimum": 0 }
+      },
+      "required": ["farads"]
+    },
+    "inductor": {
+      "description": "Inductor ideal.",
+      "pins": ["1", "2"],
+      "params": {
+        "henries": { "type": "number", "description": "Inductancia en henrios", "minimum": 0 }
+      },
+      "required": ["henries"]
+    },
+    "led": {
+      "description": "LED modelado como diodo con corriente de saturación derivada de vf e if_max.",
+      "pins": ["anode", "cathode"],
+      "params": {
+        "color": { "type": "string", "description": "Color declarativo", "default": "red" },
+        "vf": { "type": "number", "description": "Voltaje directo en voltios", "default": 1.8 },
+        "if_max": { "type": "number", "description": "Corriente nominal en amperios", "default": 0.02 },
+        "n": { "type": "number", "description": "Factor de idealidad del diodo", "default": 2.0 }
+      },
+      "required": []
+    },
+    "diode": {
+      "description": "Diodo genérico.",
+      "pins": ["anode", "cathode"],
+      "params": {
+        "vf": { "type": "number", "description": "Voltaje directo en voltios", "default": 0.7 },
+        "if_max": { "type": "number", "description": "Corriente nominal en amperios", "default": 0.02 },
+        "n": { "type": "number", "description": "Factor de idealidad del diodo", "default": 2.0 }
+      },
+      "required": []
+    },
+    "ground": {
+      "description": "Nodo de masa; su pin se fija al nodo SPICE 0.",
+      "pins": ["node"],
+      "params": {},
+      "required": []
+    },
+    "mcu.atmega328p": {
+      "description": "ATmega328P (emulación prevista para Sprint 3).",
+      "pins": ["VCC", "AVCC", "GND", "PB5", "PB6", "PB7", "PD0", "PD1", "RESET"],
+      "params": {
+        "clock_hz": { "type": "number", "description": "Frecuencia de reloj en herzios", "default": 16000000 },
+        "firmware_path": { "type": "string", "description": "Ruta al firmware .elf o .hex" }
+      },
+      "required": []
+    }
+  }
+}
