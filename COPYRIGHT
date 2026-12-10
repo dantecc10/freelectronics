@@ -16,3 +16,6 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 SPDX-License-Identifier: GPL-3.0-or-later
 SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
+
+Third-party breadboard artwork under library/breadboard/ is licensed
+CC BY-SA 3.0 (Fritzing parts). See library/breadboard/ATTRIBUTION.md.

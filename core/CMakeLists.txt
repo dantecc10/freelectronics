@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
 set(FREELECTRONICS_CORE_SOURCES
+    src/auto_layout.cpp
     src/circuit.cpp
     src/coordinator.cpp
     src/digital_engine.cpp

@@ -2,143 +2,408 @@
   "generator": "freelectronics",
   "schema_version": "1.0.0",
   "title": "freelectronics component catalog",
-  "description": "Esquema declarativo de componentes soportados, pines exactos y parámetros físicos válidos.",
+  "description": "Esquema declarativo de componentes soportados, pines exactos y par\u00e1metros f\u00edsicos v\u00e1lidos.",
   "components": {
     "dc_source": {
       "description": "Fuente de voltaje continua ideal.",
-      "pins": ["pos", "neg"],
+      "pins": [
+        "pos",
+        "neg"
+      ],
       "params": {
-        "voltage": { "type": "number", "description": "Voltaje en voltios", "default": 5.0 }
+        "voltage": {
+          "type": "number",
+          "description": "Voltaje en voltios",
+          "default": 5.0
+        }
       },
-      "required": ["voltage"]
+      "required": [
+        "voltage"
+      ],
+      "symbol": "dc_source",
+      "pin_sides": {
+        "pos": "right",
+        "neg": "left"
+      }
     },
     "voltage_source": {
       "description": "Alias de dc_source.",
-      "pins": ["pos", "neg"],
+      "pins": [
+        "pos",
+        "neg"
+      ],
       "params": {
-        "voltage": { "type": "number", "description": "Voltaje en voltios", "default": 5.0 }
+        "voltage": {
+          "type": "number",
+          "description": "Voltaje en voltios",
+          "default": 5.0
+        }
       },
-      "required": ["voltage"]
+      "required": [
+        "voltage"
+      ],
+      "symbol": "dc_source",
+      "pin_sides": {
+        "pos": "right",
+        "neg": "left"
+      }
     },
     "pulse_source": {
       "description": "Fuente de pulso cuadrado (SPICE PULSE).",
-      "pins": ["pos", "neg"],
+      "pins": [
+        "pos",
+        "neg"
+      ],
       "params": {
-        "v1": { "type": "number", "description": "Nivel bajo en voltios" },
-        "v2": { "type": "number", "description": "Nivel alto en voltios" },
-        "delay": { "type": "number", "description": "Retardo en segundos", "default": 0.0 },
-        "rise": { "type": "number", "description": "Tiempo de subida en segundos", "default": 1e-9 },
-        "fall": { "type": "number", "description": "Tiempo de bajada en segundos", "default": 1e-9 },
-        "width": { "type": "number", "description": "Ancho de pulso en segundos", "default": 0.001 },
-        "period": { "type": "number", "description": "Período en segundos", "default": 0.002 }
+        "v1": {
+          "type": "number",
+          "description": "Nivel bajo en voltios"
+        },
+        "v2": {
+          "type": "number",
+          "description": "Nivel alto en voltios"
+        },
+        "delay": {
+          "type": "number",
+          "description": "Retardo en segundos",
+          "default": 0.0
+        },
+        "rise": {
+          "type": "number",
+          "description": "Tiempo de subida en segundos",
+          "default": 1e-09
+        },
+        "fall": {
+          "type": "number",
+          "description": "Tiempo de bajada en segundos",
+          "default": 1e-09
+        },
+        "width": {
+          "type": "number",
+          "description": "Ancho de pulso en segundos",
+          "default": 0.001
+        },
+        "period": {
+          "type": "number",
+          "description": "Per\u00edodo en segundos",
+          "default": 0.002
+        }
       },
-      "required": ["v1", "v2"]
+      "required": [
+        "v1",
+        "v2"
+      ],
+      "symbol": "dc_source",
+      "pin_sides": {
+        "pos": "right",
+        "neg": "left"
+      }
     },
     "sin_source": {
       "description": "Fuente senoidal (SPICE SIN).",
-      "pins": ["pos", "neg"],
+      "pins": [
+        "pos",
+        "neg"
+      ],
       "params": {
-        "amplitude": { "type": "number", "description": "Amplitud en voltios" },
-        "offset": { "type": "number", "description": "Offset DC en voltios", "default": 0.0 },
-        "frequency": { "type": "number", "description": "Frecuencia en herzios", "default": 1000.0 }
+        "amplitude": {
+          "type": "number",
+          "description": "Amplitud en voltios"
+        },
+        "offset": {
+          "type": "number",
+          "description": "Offset DC en voltios",
+          "default": 0.0
+        },
+        "frequency": {
+          "type": "number",
+          "description": "Frecuencia en herzios",
+          "default": 1000.0
+        }
       },
-      "required": ["amplitude"]
+      "required": [
+        "amplitude"
+      ],
+      "symbol": "dc_source",
+      "pin_sides": {
+        "pos": "right",
+        "neg": "left"
+      }
     },
     "resistor": {
       "description": "Resistor ideal.",
-      "pins": ["1", "2"],
+      "pins": [
+        "1",
+        "2"
+      ],
       "params": {
-        "ohms": { "type": "number", "description": "Resistencia en ohmios", "minimum": 0 }
+        "ohms": {
+          "type": "number",
+          "description": "Resistencia en ohmios",
+          "minimum": 0
+        }
       },
-      "required": ["ohms"]
+      "required": [
+        "ohms"
+      ],
+      "symbol": "resistor",
+      "pin_sides": {
+        "1": "left",
+        "2": "right"
+      }
     },
     "capacitor": {
       "description": "Condensador ideal.",
-      "pins": ["1", "2"],
+      "pins": [
+        "1",
+        "2"
+      ],
       "params": {
-        "farads": { "type": "number", "description": "Capacitancia en faradios", "minimum": 0 }
+        "farads": {
+          "type": "number",
+          "description": "Capacitancia en faradios",
+          "minimum": 0
+        }
       },
-      "required": ["farads"]
+      "required": [
+        "farads"
+      ],
+      "symbol": "capacitor",
+      "pin_sides": {
+        "1": "left",
+        "2": "right"
+      }
     },
     "inductor": {
       "description": "Inductor ideal.",
-      "pins": ["1", "2"],
+      "pins": [
+        "1",
+        "2"
+      ],
       "params": {
-        "henries": { "type": "number", "description": "Inductancia en henrios", "minimum": 0 }
+        "henries": {
+          "type": "number",
+          "description": "Inductancia en henrios",
+          "minimum": 0
+        }
       },
-      "required": ["henries"]
+      "required": [
+        "henries"
+      ],
+      "symbol": "capacitor",
+      "pin_sides": {
+        "1": "left",
+        "2": "right"
+      }
     },
     "led": {
-      "description": "LED modelado como diodo con corriente de saturación derivada de vf e if_max.",
-      "pins": ["anode", "cathode"],
+      "description": "LED modelado como diodo con corriente de saturaci\u00f3n derivada de vf e if_max.",
+      "pins": [
+        "anode",
+        "cathode"
+      ],
       "params": {
-        "color": { "type": "string", "description": "Color declarativo", "default": "red" },
-        "vf": { "type": "number", "description": "Voltaje directo en voltios", "default": 1.8 },
-        "if_max": { "type": "number", "description": "Corriente nominal en amperios", "default": 0.02 },
-        "n": { "type": "number", "description": "Factor de idealidad del diodo", "default": 2.0 }
+        "color": {
+          "type": "string",
+          "description": "Color declarativo",
+          "default": "red"
+        },
+        "vf": {
+          "type": "number",
+          "description": "Voltaje directo en voltios",
+          "default": 1.8
+        },
+        "if_max": {
+          "type": "number",
+          "description": "Corriente nominal en amperios",
+          "default": 0.02
+        },
+        "n": {
+          "type": "number",
+          "description": "Factor de idealidad del diodo",
+          "default": 2.0
+        }
       },
-      "required": []
+      "required": [],
+      "symbol": "led",
+      "pin_sides": {
+        "anode": "right",
+        "cathode": "left"
+      }
     },
     "diode": {
-      "description": "Diodo genérico.",
-      "pins": ["anode", "cathode"],
+      "description": "Diodo gen\u00e9rico.",
+      "pins": [
+        "anode",
+        "cathode"
+      ],
       "params": {
-        "vf": { "type": "number", "description": "Voltaje directo en voltios", "default": 0.7 },
-        "if_max": { "type": "number", "description": "Corriente nominal en amperios", "default": 0.02 },
-        "n": { "type": "number", "description": "Factor de idealidad del diodo", "default": 2.0 }
+        "vf": {
+          "type": "number",
+          "description": "Voltaje directo en voltios",
+          "default": 0.7
+        },
+        "if_max": {
+          "type": "number",
+          "description": "Corriente nominal en amperios",
+          "default": 0.02
+        },
+        "n": {
+          "type": "number",
+          "description": "Factor de idealidad del diodo",
+          "default": 2.0
+        }
       },
-      "required": []
+      "required": [],
+      "symbol": "led",
+      "pin_sides": {
+        "anode": "right",
+        "cathode": "left"
+      }
     },
     "logic.not": {
-      "description": "Inversor lógico (74LS04).",
-      "pins": ["a", "y"],
+      "description": "Inversor l\u00f3gico (74LS04).",
+      "pins": [
+        "a",
+        "y"
+      ],
       "params": {},
-      "required": []
+      "required": [],
+      "symbol": "logic_gate",
+      "pin_sides": {
+        "a": "left",
+        "y": "right"
+      }
     },
     "logic.and": {
       "description": "Compuerta AND de 2 entradas (74LS08).",
-      "pins": ["a", "b", "y"],
+      "pins": [
+        "a",
+        "b",
+        "y"
+      ],
       "params": {},
-      "required": []
+      "required": [],
+      "symbol": "logic_gate",
+      "pin_sides": {
+        "a": "left",
+        "b": "left",
+        "y": "right"
+      }
     },
     "logic.or": {
       "description": "Compuerta OR de 2 entradas (74LS32).",
-      "pins": ["a", "b", "y"],
+      "pins": [
+        "a",
+        "b",
+        "y"
+      ],
       "params": {},
-      "required": []
+      "required": [],
+      "symbol": "logic_gate",
+      "pin_sides": {
+        "a": "left",
+        "b": "left",
+        "y": "right"
+      }
     },
     "logic.xor": {
       "description": "Compuerta XOR de 2 entradas (74LS86).",
-      "pins": ["a", "b", "y"],
+      "pins": [
+        "a",
+        "b",
+        "y"
+      ],
       "params": {},
-      "required": []
+      "required": [],
+      "symbol": "logic_gate",
+      "pin_sides": {
+        "a": "left",
+        "b": "left",
+        "y": "right"
+      }
     },
     "logic.nand": {
       "description": "Compuerta NAND de 2 entradas (74LS00).",
-      "pins": ["a", "b", "y"],
+      "pins": [
+        "a",
+        "b",
+        "y"
+      ],
       "params": {},
-      "required": []
+      "required": [],
+      "symbol": "logic_gate",
+      "pin_sides": {
+        "a": "left",
+        "b": "left",
+        "y": "right"
+      }
     },
     "logic.nor": {
       "description": "Compuerta NOR de 2 entradas (74LS02).",
-      "pins": ["a", "b", "y"],
+      "pins": [
+        "a",
+        "b",
+        "y"
+      ],
       "params": {},
-      "required": []
+      "required": [],
+      "symbol": "logic_gate",
+      "pin_sides": {
+        "a": "left",
+        "b": "left",
+        "y": "right"
+      }
     },
     "ground": {
       "description": "Nodo de masa; su pin se fija al nodo SPICE 0.",
-      "pins": ["node"],
+      "pins": [
+        "node"
+      ],
       "params": {},
-      "required": []
+      "required": [],
+      "symbol": "ground",
+      "pin_sides": {
+        "node": "right"
+      }
     },
     "mcu.atmega328p": {
-      "description": "ATmega328P (emulación prevista para Sprint 3).",
-      "pins": ["VCC", "AVCC", "GND", "PB5", "PB6", "PB7", "PD0", "PD1", "RESET"],
+      "description": "ATmega328P (emulaci\u00f3n prevista para Sprint 3).",
+      "pins": [
+        "VCC",
+        "AVCC",
+        "GND",
+        "PB5",
+        "PB6",
+        "PB7",
+        "PD0",
+        "PD1",
+        "RESET"
+      ],
       "params": {
-        "clock_hz": { "type": "number", "description": "Frecuencia de reloj en herzios", "default": 16000000 },
-        "firmware_path": { "type": "string", "description": "Ruta al firmware .elf o .hex" }
+        "clock_hz": {
+          "type": "number",
+          "description": "Frecuencia de reloj en herzios",
+          "default": 16000000
+        },
+        "firmware_path": {
+          "type": "string",
+          "description": "Ruta al firmware .elf o .hex"
+        }
       },
-      "required": []
+      "required": [],
+      "symbol": "mcu",
+      "pin_sides": {
+        "VCC": "left",
+        "AVCC": "left",
+        "GND": "left",
+        "PB5": "right",
+        "PB6": "right",
+        "PB7": "right",
+        "PD0": "right",
+        "PD1": "right",
+        "RESET": "left"
+      }
     }
   }
 }

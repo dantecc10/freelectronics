@@ -3,30 +3,24 @@
 
 #include "freelectronics_gui/circuit_scene.hpp"
 
+#include "freelectronics/auto_layout.hpp"
 #include "freelectronics/netlist.hpp"
 
 #include <QBrush>
-#include <QColor>
-#include <QFont>
-#include <QGraphicsEllipseItem>
 #include <QGraphicsLineItem>
-#include <QGraphicsRectItem>
-#include <QGraphicsTextItem>
+#include <QGraphicsSceneMouseEvent>
 #include <QPen>
 
 #include <algorithm>
-#include <map>
+#include <cmath>
 #include <set>
 
 namespace freelectronics::gui {
 namespace {
 
-constexpr double kBoxWidth = 150.0;
-constexpr double kBoxHeight = 76.0;
-constexpr qreal kPinRadius = 4.5;
 const QColor kIdleWire(60, 70, 85);
-const QColor kIdleLow(75, 85, 100);
 const QColor kIdleHigh(190, 45, 45);
+const QColor kIdleLow(75, 85, 100);
 const QColor kIdleMid(225, 165, 45);
 
 QColor color_for_voltage(double voltage) {
@@ -39,102 +33,125 @@ QColor color_for_voltage(double voltage) {
     return kIdleMid;
 }
 
-bool is_right_pin(const std::string& pin) {
-    return pin == "y" || pin == "pos" || pin == "2" || pin == "anode";
-}
-
 }  // namespace
 
 CircuitScene::CircuitScene(QObject* parent) : QGraphicsScene(parent) {
-    setBackgroundBrush(QBrush(QColor(250, 251, 253)));
+    setBackgroundBrush(QBrush(QColor(246, 248, 252)));
+}
+
+void CircuitScene::set_catalog(const Json& catalog) {
+    catalog_ = catalog;
+}
+
+std::vector<std::string> CircuitScene::pins_for_type(const std::string& type) const {
+    std::vector<std::string> pins;
+    if (!catalog_.contains("components") || !catalog_.at("components").contains(type)) {
+        return pins;
+    }
+    const auto& entry = catalog_.at("components").at(type);
+    if (!entry.contains("pins") || !entry.at("pins").is_array()) {
+        return pins;
+    }
+    for (const auto& pin : entry.at("pins")) {
+        if (pin.is_string()) {
+            pins.push_back(pin.get<std::string>());
+        }
+    }
+    return pins;
+}
+
+QString CircuitScene::param_summary(const Component& component) const {
+    std::string summary;
+    for (auto it = component.params.begin(); it != component.params.end(); ++it) {
+        if (!summary.empty()) {
+            summary += " ";
+        }
+        summary += it.key() + "=" +
+                   (it.value().is_string() ? it.value().get<std::string>() : it.value().dump());
+    }
+    return QString::fromStdString(summary);
+}
+
+Component* CircuitScene::mutable_component(const std::string& id) {
+    for (auto& component : circuit_.components) {
+        if (component.id == id) {
+            return &component;
+        }
+    }
+    return nullptr;
+}
+
+ComponentItem* CircuitScene::item_for(const std::string& id) const {
+    const auto it = items_.find(id);
+    return it == items_.end() ? nullptr : it->second;
+}
+
+void CircuitScene::refresh_scene_rect() {
+    QRectF bounds = itemsBoundingRect();
+    bounds.adjust(-40, -40, 40, 40);
+    setSceneRect(bounds);
 }
 
 void CircuitScene::set_circuit(const Circuit& circuit) {
     clear();
+    items_.clear();
     net_visuals_.clear();
-    led_visuals_.clear();
-    value_labels_.clear();
     circuit_ = circuit;
 
-    // Anclas reales: un punto por pin referenciado en alguna red.
     std::map<std::string, std::set<std::string>> used_pins;
-    for (const auto& net : circuit.nets) {
+    for (const auto& net : circuit_.nets) {
         for (const auto& pin : net.pins) {
             used_pins[pin.component].insert(pin.pin);
         }
     }
 
-    std::map<std::string, std::map<std::string, QPointF>> anchors;
-    for (const auto& component : circuit.components) {
-        const double x = component.ui ? component.ui->x : 100;
-        const double y = component.ui ? component.ui->y : 100;
-
-        auto* box = new QGraphicsRectItem(x, y, kBoxWidth, kBoxHeight);
-        box->setPen(QPen(QColor(55, 65, 80), 1.5));
-        box->setBrush(QBrush(QColor(255, 255, 255)));
-        addItem(box);
-
-        auto* title = new QGraphicsTextItem(
-            QString::fromStdString(component.id + "  " + component.type));
-        title->setPos(x + 7, y + 5);
-        title->setFont(QFont("monospace", 9, QFont::Bold));
-        title->setDefaultTextColor(QColor(25, 35, 50));
-        addItem(title);
-
-        auto* value = new QGraphicsTextItem;
-        value->setPos(x + 7, y + 23);
-        value->setFont(QFont("monospace", 7));
-        value->setDefaultTextColor(QColor(90, 100, 115));
-        std::string summary;
-        for (auto it = component.params.begin(); it != component.params.end(); ++it) {
-            if (!summary.empty()) {
-                summary += " ";
+    for (const auto& component : circuit_.components) {
+        auto pins = pins_for_type(component.type);
+        if (pins.empty()) {
+            for (const auto& pin : used_pins[component.id]) {
+                pins.push_back(pin);
             }
-            summary += it.key() + "=" + (it.value().is_string()
-                ? it.value().get<std::string>() : it.value().dump());
         }
-        value->setPlainText(QString::fromStdString(summary));
-        addItem(value);
-        value_labels_[component.id] = value;
-
-        int left_index = 0;
-        int right_index = 0;
-        for (const auto& pin_name : used_pins[component.id]) {
-            const bool right = is_right_pin(pin_name);
-            const double px = right ? x + kBoxWidth : x;
-            const double py = y + 42 + (right ? right_index++ : left_index++) * 11.0;
-            anchors[component.id][pin_name] = QPointF(px, py);
-
-            auto* pin = new QGraphicsEllipseItem(px - kPinRadius, py - kPinRadius,
-                                                 2 * kPinRadius, 2 * kPinRadius);
-            pin->setPen(QPen(QColor(40, 50, 65)));
-            pin->setBrush(QBrush(right ? QColor(235, 150, 90) : QColor(130, 165, 200)));
-            addItem(pin);
-        }
-
-        if (component.type == "led") {
-            auto* led = new QGraphicsEllipseItem(x + kBoxWidth - 26, y + kBoxHeight - 24, 18, 18);
-            led->setPen(QPen(QColor(30, 30, 30)));
-            led->setBrush(QBrush(QColor(120, 120, 120)));
-            addItem(led);
-            led_visuals_[component.id] = led;
-        }
+        auto* item = new ComponentItem(component, pins);
+        item->set_param_summary(param_summary(component));
+        addItem(item);
+        items_[component.id] = item;
+        connect(item, &ComponentItem::moved, this, &CircuitScene::on_component_moved);
+        connect(item, &ComponentItem::rotate_requested, this, &CircuitScene::on_rotate_requested);
     }
 
-    // Cableado ortogonal: un tronco horizontal por red y bajadas a cada pin.
-    for (std::size_t net_index = 0; net_index < circuit.nets.size(); ++net_index) {
-        const auto& net = circuit.nets[net_index];
+    rebuild_wires();
+    refresh_scene_rect();
+}
+
+void CircuitScene::sync_ui_from_items() {
+    for (auto& [id, item] : items_) {
+        if (auto* component = mutable_component(id)) {
+            component->ui = item->ui_from_pos();
+        }
+    }
+}
+
+void CircuitScene::rebuild_wires() {
+    for (auto& [name, visual] : net_visuals_) {
+        (void)name;
+        for (auto* line : visual.lines) {
+            removeItem(line);
+            delete line;
+        }
+    }
+    net_visuals_.clear();
+
+    for (std::size_t net_index = 0; net_index < circuit_.nets.size(); ++net_index) {
+        const auto& net = circuit_.nets[net_index];
         NetVisual visual;
         std::vector<QPointF> points;
         for (const auto& pin : net.pins) {
-            auto component_it = anchors.find(pin.component);
-            if (component_it == anchors.end()) {
+            auto* item = item_for(pin.component);
+            if (item == nullptr) {
                 continue;
             }
-            auto pin_it = component_it->second.find(pin.pin);
-            if (pin_it != component_it->second.end()) {
-                points.push_back(pin_it->second);
-            }
+            points.push_back(item->pin_scene_pos(pin.pin));
         }
         if (points.size() < 2) {
             net_visuals_[net.name] = std::move(visual);
@@ -149,12 +166,13 @@ void CircuitScene::set_circuit(const Circuit& circuit) {
             max_x = std::max(max_x, point.x());
             min_y = std::min(min_y, point.y());
         }
-        const double trunk_y = min_y - 14.0 - static_cast<double>(net_index % 4) * 5.0;
+        const double trunk_y = min_y - 14.0 - static_cast<double>(net_index % 5) * 5.0;
 
         auto add_line = [&](double x1, double y1, double x2, double y2) {
             auto* line = new QGraphicsLineItem(x1, y1, x2, y2);
             line->setPen(QPen(kIdleWire, 1.6));
             line->setZValue(-1);
+            line->setFlag(QGraphicsItem::ItemIsSelectable, false);
             addItem(line);
             visual.lines.push_back(line);
         };
@@ -164,10 +182,124 @@ void CircuitScene::set_circuit(const Circuit& circuit) {
         }
         net_visuals_[net.name] = std::move(visual);
     }
+    refresh_scene_rect();
+}
 
-    QRectF bounds = itemsBoundingRect();
-    bounds.adjust(-30, -30, 30, 30);
-    setSceneRect(bounds);
+void CircuitScene::on_component_moved(const QString& component_id) {
+    if (auto* component = mutable_component(component_id.toStdString())) {
+        if (auto* item = item_for(component_id.toStdString())) {
+            component->ui = item->ui_from_pos();
+        }
+    }
+    rebuild_wires();
+    emit circuit_modified();
+}
+
+void CircuitScene::on_rotate_requested(const QString& component_id) {
+    rotate_component(component_id.toStdString());
+}
+
+void CircuitScene::rotate_component(const std::string& id) {
+    auto* item = item_for(id);
+    auto* component = mutable_component(id);
+    if (item == nullptr || component == nullptr) {
+        return;
+    }
+    const int next = (item->ui_from_pos().rotation + 90) % 360;
+    item->setRotation(next);
+    component->ui = item->ui_from_pos();
+    rebuild_wires();
+    emit circuit_modified();
+}
+
+bool CircuitScene::delete_selected_components() {
+    std::vector<std::string> to_remove;
+    for (auto* graphics : selectedItems()) {
+        if (auto* item = qgraphicsitem_cast<ComponentItem*>(graphics)) {
+            to_remove.push_back(item->component_id());
+        }
+    }
+    if (to_remove.empty()) {
+        return false;
+    }
+
+    for (const auto& id : to_remove) {
+        if (auto* item = item_for(id)) {
+            removeItem(item);
+            delete item;
+            items_.erase(id);
+        }
+        circuit_.components.erase(
+            std::remove_if(circuit_.components.begin(), circuit_.components.end(),
+                           [&](const Component& c) { return c.id == id; }),
+            circuit_.components.end());
+        for (auto& net : circuit_.nets) {
+            net.pins.erase(std::remove_if(net.pins.begin(), net.pins.end(),
+                                          [&](const PinRef& p) { return p.component == id; }),
+                           net.pins.end());
+        }
+        circuit_.nets.erase(std::remove_if(circuit_.nets.begin(), circuit_.nets.end(),
+                                           [](const Net& n) { return n.pins.empty(); }),
+                            circuit_.nets.end());
+    }
+    rebuild_wires();
+    emit circuit_modified();
+    emit selection_component_changed(QString());
+    return true;
+}
+
+std::string CircuitScene::add_component(const std::string& type, QPointF scene_pos) {
+    std::string base = type;
+    std::replace(base.begin(), base.end(), '.', '_');
+    std::string id = base + "_1";
+    int n = 1;
+    while (circuit_.find_component(id) != nullptr) {
+        ++n;
+        id = base + "_" + std::to_string(n);
+    }
+
+    Component component;
+    component.id = id;
+    component.type = type;
+    component.params = Json::object();
+    if (catalog_.contains("components") && catalog_.at("components").contains(type)) {
+        const auto& entry = catalog_.at("components").at(type);
+        if (entry.contains("params") && entry.at("params").is_object()) {
+            for (auto it = entry.at("params").begin(); it != entry.at("params").end(); ++it) {
+                if (it.value().contains("default")) {
+                    component.params[it.key()] = it.value().at("default");
+                }
+            }
+        }
+    }
+    component.ui = Component::Ui{
+        static_cast<int>(std::lround(scene_pos.x())),
+        static_cast<int>(std::lround(scene_pos.y())),
+        0,
+    };
+    circuit_.components.push_back(component);
+
+    auto* item = new ComponentItem(component, pins_for_type(type));
+    item->set_param_summary(param_summary(component));
+    addItem(item);
+    items_[id] = item;
+    connect(item, &ComponentItem::moved, this, &CircuitScene::on_component_moved);
+    connect(item, &ComponentItem::rotate_requested, this, &CircuitScene::on_rotate_requested);
+    rebuild_wires();
+    emit circuit_modified();
+    return id;
+}
+
+void CircuitScene::mousePressEvent(QGraphicsSceneMouseEvent* event) {
+    QGraphicsScene::mousePressEvent(event);
+    QString selected_id;
+    for (auto* graphics : selectedItems()) {
+        if (auto* item = qgraphicsitem_cast<ComponentItem*>(graphics)) {
+            selected_id = QString::fromStdString(item->component_id());
+            break;
+        }
+    }
+    emit selection_component_changed(selected_id);
 }
 
 void CircuitScene::clear_results() {
@@ -177,13 +309,9 @@ void CircuitScene::clear_results() {
             line->setPen(QPen(kIdleWire, 1.6));
         }
     }
-    for (auto& [id, led] : led_visuals_) {
+    for (auto& [id, item] : items_) {
         (void)id;
-        led->setBrush(QBrush(QColor(120, 120, 120)));
-    }
-    for (auto& [id, label] : value_labels_) {
-        (void)id;
-        label->setPlainText(label->toPlainText().section('\n', 0, 0));
+        item->set_led_on(false);
     }
 }
 
@@ -225,12 +353,11 @@ void CircuitScene::apply_live_state(const Json& state) {
     if (state.at("live_state").contains("component_states")) {
         const auto& components = state.at("live_state").at("component_states");
         for (auto it = components.begin(); it != components.end(); ++it) {
-            auto led = led_visuals_.find(it.key());
-            if (led == led_visuals_.end() || !it.value().contains("on")) {
+            auto* item = item_for(it.key());
+            if (item == nullptr || !it.value().contains("on")) {
                 continue;
             }
-            led->second->setBrush(it.value().at("on").get<bool>()
-                ? QBrush(QColor(255, 70, 70)) : QBrush(QColor(120, 120, 120)));
+            item->set_led_on(it.value().at("on").get<bool>());
         }
     }
 }

@@ -53,6 +53,7 @@ endif()
 
 install(FILES LICENSE COPYRIGHT DESTINATION share/licenses/freelectronics)
 install(FILES README.md DESTINATION share/doc/freelectronics)
+install(DIRECTORY docs/ DESTINATION share/doc/freelectronics/docs)
 
 message(STATUS "freelectronics ${PROJECT_VERSION} configurado")
 message(STATUS "  C++20: ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}")

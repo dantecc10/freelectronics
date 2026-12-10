@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
 set(FREELECTRONICS_TEST_SOURCES
+    auto_layout_tests.cpp
     circuit_tests.cpp
     digital_tests.cpp
     netlist_tests.cpp
@@ -28,6 +29,7 @@ endif()
 target_compile_definitions(freelectronics-tests PRIVATE
     FREELECTRONICS_TEST_NGSPICE_LIBRARY="${NGSPICE_LIBRARY}"
     FREELECTRONICS_EXAMPLE_BCD="${CMAKE_SOURCE_DIR}/examples/bcd_7seg.circuit.json"
+    FREELECTRONICS_SOURCE_DIR="${CMAKE_SOURCE_DIR}"
 )
 
 target_compile_options(freelectronics-tests PRIVATE

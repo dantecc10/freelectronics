@@ -9,3 +9,8 @@ License: GPL-3.0-or-later
 Files: LICENSE
 Copyright: 2007 Free Software Foundation, Inc.
 License: GPL-3.0-or-later
+
+Files: library/breadboard/*
+Copyright: Fritzing community contributors
+License: CC-BY-SA-3.0
+Comment: See library/breadboard/ATTRIBUTION.md for per-file provenance.

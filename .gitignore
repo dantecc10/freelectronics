@@ -13,3 +13,4 @@ vcpkg_installed/
 *.dylib
 *.exe
 .DS_Store
+CMakeFiles/
