@@ -3,6 +3,7 @@
 
 add_library(freelectronic-core STATIC
     src/circuit.cpp
+    src/coordinator.cpp
     src/dynamic_library.cpp
     src/netlist.cpp
     src/spice_engine.cpp

@@ -57,3 +57,29 @@ if(NOT NGSPICE_INCLUDE_DIR OR NOT NGSPICE_LIBRARY)
         "  Windows/macOS: instalar ngspice y pasar -DCMAKE_PREFIX_PATH=<prefix>")
 endif()
 message(STATUS "libngspice: ${NGSPICE_LIBRARY}")
+
+option(FREELECTRON_ENABLE_SIMAVR "Habilitar el backend de emulación AVR (simavr)" ON)
+set(FREELECTRON_SIMAVR_AVAILABLE OFF)
+if(FREELECTRON_ENABLE_SIMAVR)
+    find_path(SIMAVR_INCLUDE_DIR
+        NAMES simavr/sim_avr.h
+        HINTS ${CMAKE_PREFIX_PATH}
+        PATH_SUFFIXES include
+    )
+    find_library(SIMAVR_LIBRARY
+        NAMES simavr
+        HINTS ${CMAKE_PREFIX_PATH}
+        PATH_SUFFIXES lib lib/x86_64-linux-gnu
+    )
+    find_library(ELF_LIBRARY
+        NAMES libelf.so.1 elf
+        PATHS /lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu
+    )
+    if(SIMAVR_INCLUDE_DIR AND SIMAVR_LIBRARY AND ELF_LIBRARY)
+        set(FREELECTRON_SIMAVR_AVAILABLE ON)
+        message(STATUS "simavr: ${SIMAVR_LIBRARY}")
+    else()
+        message(STATUS "simavr no encontrado; Sprint 3 se deshabilita "
+                       "(usar -DCMAKE_PREFIX_PATH=<prefix> con simavr instalado)")
+    endif()
+endif()
