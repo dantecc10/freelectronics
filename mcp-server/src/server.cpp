@@ -4,6 +4,7 @@
 #include "freelectronic_mcp/server.hpp"
 
 #include "freelectronic/coordinator.hpp"
+#include "freelectronic/digital_engine.hpp"
 #include "freelectronic/netlist.hpp"
 #include "freelectronic/spice_engine.hpp"
 #include "freelectronic_mcp/catalog.hpp"
@@ -476,6 +477,32 @@ Json Server::tool_sim_run(const Json& args) {
     for (const auto& error : session_.circuit.validate()) {
         return tool_error("circuito inválido: " + error);
     }
+
+    // Redes puramente digitales (74XX/CMOS): se evalúan con el motor lógico
+    // y se exponen como vectores v(red) para que probe_read funcione igual.
+    bool has_logic = false;
+    for (const auto& component : session_.circuit.components) {
+        if (is_logic_gate(component.type)) {
+            has_logic = true;
+            break;
+        }
+    }
+    if (has_logic) {
+        const DigitalEngine engine(session_.circuit);
+        const auto digital = engine.run(session_.circuit.sim_settings.step_us * 1e-6);
+        if (!digital.ok) {
+            return tool_error("simulación lógica fallida: " + digital.error);
+        }
+        session_.last_result = digital.simulation;
+        session_.has_result = true;
+        return tool_result({{"simulated_time_s", digital.simulation.final_time_s},
+                            {"samples", digital.simulation.time().size()},
+                            {"iterations", digital.iterations},
+                            {"nodes", digital.levels.size()},
+                            {"warnings", Json::array()},
+                            {"breakpoint_hit", false}});
+    }
+
     const auto netlist = generate_netlist(session_.circuit);
     for (const auto& error : netlist.errors) {
         return tool_error("netlist inválida: " + error);
