@@ -21,7 +21,11 @@ target_compile_definitions(freelectronic-mcp-core PUBLIC
     FREELECTRON_CATALOG_PATH="${CMAKE_SOURCE_DIR}/library/catalog.json"
 )
 
-if(FREELECTRON_SIMAVR_AVAILABLE)
+if(FREELECTRON_SPICE_AVAILABLE)
+    target_compile_definitions(freelectronic-mcp-core PUBLIC FREELECTRON_HAVE_SPICE=1)
+endif()
+
+if(FREELECTRON_SIMAVR_AVAILABLE AND FREELECTRON_SPICE_AVAILABLE)
     target_link_libraries(freelectronic-mcp-core PUBLIC freelectronic::mcu-simavr)
     target_compile_definitions(freelectronic-mcp-core PUBLIC
         FREELECTRON_HAVE_SIMAVR=1
