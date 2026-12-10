@@ -3,14 +3,20 @@
 
 #include "freelectronic_mcp/server.hpp"
 
+#include "freelectronic/coordinator.hpp"
 #include "freelectronic/netlist.hpp"
 #include "freelectronic/spice_engine.hpp"
 #include "freelectronic_mcp/catalog.hpp"
+
+#ifdef FREELECTRON_HAVE_SIMAVR
+    #include "freelectronic_mcu/simavr_mcu.hpp"
+#endif
 
 #include <algorithm>
 #include <cmath>
 #include <format>
 #include <map>
+#include <memory>
 #include <numeric>
 #include <set>
 #include <stdexcept>
@@ -475,12 +481,65 @@ Json Server::tool_sim_run(const Json& args) {
         return tool_error("netlist inválida: " + error);
     }
 
-    SpiceEngine engine;
     std::string error;
     const double step_s = session_.circuit.sim_settings.step_us * 1e-6;
-    if (!engine.run(netlist.deck, duration_ms * 1e-3, step_s, &session_.last_result, &error)) {
-        session_.reset_simulation();
-        return tool_error("simulación fallida: " + error);
+    std::size_t mcu_transitions = 0;
+
+#ifdef FREELECTRON_HAVE_SIMAVR
+    std::vector<const Component*> mcu_components;
+    for (const auto& component : session_.circuit.components) {
+        if (component.type.rfind("mcu.", 0) == 0) {
+            mcu_components.push_back(&component);
+        }
+    }
+    if (!mcu_components.empty()) {
+        Coordinator coordinator(session_.circuit);
+        for (const auto* component : mcu_components) {
+            auto firmware = session_.flashed_firmware.find(component->id);
+            std::filesystem::path path = firmware != session_.flashed_firmware.end()
+                ? firmware->second
+                : std::filesystem::path(component->params.value("firmware_path", std::string{}));
+            if (path.empty()) {
+                return tool_error("el MCU '" + component->id + "' no tiene firmware; usa mcu_flash");
+            }
+            auto mcu = std::make_shared<mcu::SimAvrMcu>(component->type.substr(4));
+            const double clock = component->params.value("clock_hz", 16000000.0);
+            if (!mcu->load_firmware(path, clock, &error)) {
+                return tool_error("no se pudo cargar el firmware en '" + component->id + "': " + error);
+            }
+
+            McuBinding binding;
+            binding.component_id = component->id;
+            binding.mcu = std::move(mcu);
+            // Todo pin del MCU conectado a una red se modela como salida digital
+            // (el firmware decide su dirección real mediante DDRx en tiempo de ejecución).
+            for (const auto& net : session_.circuit.nets) {
+                for (const auto& ref : net.pins) {
+                    if (ref.component == component->id && ref.pin.size() == 3 &&
+                        ref.pin[0] == 'P' && ref.pin[1] >= 'A' && ref.pin[1] <= 'F' &&
+                        ref.pin[2] >= '0' && ref.pin[2] <= '7') {
+                        binding.output_nets[ref.pin] = net.name;
+                    }
+                }
+            }
+            coordinator.add_mcu(std::move(binding));
+        }
+
+        const auto co_result = coordinator.run(duration_ms * 1e-3, step_s);
+        if (!co_result.ok) {
+            session_.reset_simulation();
+            return tool_error("co-simulación fallida: " + co_result.error);
+        }
+        session_.last_result = co_result.spice;
+        mcu_transitions = co_result.transitions.size();
+    } else
+#endif
+    {
+        SpiceEngine engine;
+        if (!engine.run(netlist.deck, duration_ms * 1e-3, step_s, &session_.last_result, &error)) {
+            session_.reset_simulation();
+            return tool_error("simulación fallida: " + error);
+        }
     }
     session_.has_result = true;
 
@@ -511,6 +570,7 @@ Json Server::tool_sim_run(const Json& args) {
     return tool_result({{"simulated_time_s", session_.last_result.final_time_s},
                         {"samples", session_.last_result.time().size()},
                         {"step_s", step_s},
+                        {"mcu_transitions", mcu_transitions},
                         {"warnings", warnings},
                         {"breakpoint_hit", false}});
 }
@@ -584,14 +644,23 @@ Json Server::tool_probe_read(const Json& args) const {
         }
     }
 
-    std::size_t rising = 0;
-    for (std::size_t i = begin + 1; i < values->size(); ++i) {
-        if ((*values)[i - 1] <= mid && (*values)[i] > mid) {
-            ++rising;
+    double frequency = 0.0;
+    if (std::abs(max_v - min_v) >= 1e-12 && n >= 2) {
+        std::vector<double> rising_times;
+        for (std::size_t i = begin + 1; i < values->size(); ++i) {
+            if ((*values)[i - 1] <= mid && (*values)[i] > mid) {
+                rising_times.push_back(time[i]);
+            }
+        }
+        if (rising_times.size() >= 2) {
+            const double period = (rising_times.back() - rising_times.front()) /
+                                  static_cast<double>(rising_times.size() - 1);
+            frequency = period > 0.0 ? 1.0 / period : 0.0;
+        } else {
+            const double span = time[begin + n - 1] - time[begin];
+            frequency = span > 0.0 ? static_cast<double>(rising_times.size()) / span : 0.0;
         }
     }
-    const double span = n >= 2 ? time[begin + n - 1] - time[begin] : 0.0;
-    const double frequency = span > 0.0 ? static_cast<double>(rising) / span : 0.0;
     const double last = values->back();
     const std::string logic_state = last >= 3.0 ? "HIGH" : (last <= 1.5 ? "LOW" : "UNDEFINED");
 

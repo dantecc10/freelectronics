@@ -21,6 +21,14 @@ target_compile_definitions(freelectronic-mcp-core PUBLIC
     FREELECTRON_CATALOG_PATH="${CMAKE_SOURCE_DIR}/library/catalog.json"
 )
 
+if(FREELECTRON_SIMAVR_AVAILABLE)
+    target_link_libraries(freelectronic-mcp-core PUBLIC freelectronic::mcu-simavr)
+    target_compile_definitions(freelectronic-mcp-core PUBLIC
+        FREELECTRON_HAVE_SIMAVR=1
+        FREELECTRON_BLINK_ELF="${CMAKE_SOURCE_DIR}/firmware/blink/blink.elf"
+    )
+endif()
+
 target_compile_options(freelectronic-mcp-core PRIVATE
     $<$<CXX_COMPILER_ID:GNU,Clang>:-Wall -Wextra -Wpedantic>
     $<$<CXX_COMPILER_ID:MSVC>:/W4>
