@@ -12,6 +12,14 @@ target_link_libraries(freelectronic-tests
     PRIVATE freelectronic::core freelectronic::mcp-core GTest::gtest_main
 )
 
+if(FREELECTRON_SIMAVR_AVAILABLE)
+    target_sources(freelectronic-tests PRIVATE mcu_tests.cpp)
+    target_link_libraries(freelectronic-tests PRIVATE freelectronic::mcu-simavr)
+    target_compile_definitions(freelectronic-tests PRIVATE
+        FREELECTRON_TEST_BLINK_ELF="${CMAKE_SOURCE_DIR}/firmware/blink/blink.elf"
+    )
+endif()
+
 target_compile_definitions(freelectronic-tests PRIVATE
     FREELECTRON_TEST_NGSPICE_LIBRARY="${NGSPICE_LIBRARY}"
 )

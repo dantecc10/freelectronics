@@ -82,7 +82,7 @@ TEST(NetlistTest, LedModelIsGeneratedFromVfAndCurrent) {
 
 TEST(NetlistTest, ReportsUnsupportedTypeAndMissingParams) {
     Json j = circuit_json();
-    j["components"][2] = {{"id", "X1"}, {"type", "mcu.atmega328p"}, {"params", Json::object()}};
+    j["components"][2] = {{"id", "X1"}, {"type", "foo.bar"}, {"params", Json::object()}};
     j["nets"][1]["pins"] = Json::array({"V1.neg"});
     j["nets"][2]["pins"] = Json::array({"R1.2"});
     auto netlist = generate_netlist(Circuit::from_json(j));

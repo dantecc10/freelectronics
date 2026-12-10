@@ -226,3 +226,43 @@ TEST(McpTest, ProtocolErrorsAreReported) {
         {{"jsonrpc", "2.0"}, {"method", "notifications/initialized"}});
     EXPECT_TRUE(notification.is_null());
 }
+
+#ifdef FREELECTRON_HAVE_SIMAVR
+
+TEST(McpTest, SimRunCoSimulatesFlashedBlinkFirmware) {
+    Server server;
+    call_tool(server, "project_load_or_create",
+              {{"path", temp_project().string()}, {"create_if_missing", true}});
+    call_tool(server, "component_upsert",
+              {{"id", "U1"}, {"type", "mcu.atmega328p"},
+               {"params", {{"clock_hz", 16000000}}}});
+    call_tool(server, "component_upsert",
+              {{"id", "R1"}, {"type", "resistor"}, {"params", {{"ohms", 330}}}});
+    call_tool(server, "component_upsert",
+              {{"id", "D1"}, {"type", "led"}, {"params", {{"vf", 1.8}, {"if_max", 0.02}}}});
+    call_tool(server, "net_connect",
+              {{"net_name", "NET_LED"}, {"pins", Json::array({"U1.PB5", "R1.1"})}});
+    call_tool(server, "net_connect",
+              {{"net_name", "NET_ANODE"}, {"pins", Json::array({"R1.2", "D1.anode"})}});
+    call_tool(server, "net_connect",
+              {{"net_name", "GND"}, {"pins", Json::array({"D1.cathode"})}});
+
+    auto result = call_tool(server, "mcu_flash",
+                            {{"component_id", "U1"},
+                             {"firmware_path", FREELECTRON_BLINK_ELF}});
+    ASSERT_FALSE(result.value("isError", false)) << result.dump();
+
+    result = call_tool(server, "sim_run", {{"duration_ms", 30.0}});
+    ASSERT_FALSE(result.value("isError", false)) << result.dump();
+    const auto summary = tool_payload(result);
+    EXPECT_GT(summary.at("mcu_transitions").get<unsigned>(), 2);
+
+    result = call_tool(server, "probe_read", {{"target", "NET_LED"}});
+    ASSERT_FALSE(result.value("isError", false)) << result.dump();
+    const auto probe = tool_payload(result);
+    EXPECT_LT(probe.at("min_v").get<double>(), 0.5);
+    EXPECT_GT(probe.at("max_v").get<double>(), 3.0);
+    EXPECT_NEAR(probe.at("frequency_hz").get<double>(), 50.0, 10.0);
+}
+
+#endif
