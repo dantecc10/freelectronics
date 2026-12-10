@@ -1,0 +1,126 @@
+<!--
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
+-->
+
+# freelectronic
+
+Suite de simulación electrónica de código abierto (alternativa libre a
+Proteus VSM), diseñada con enfoque **Headless-First**, **Linux-first** y
+soporte nativo multiplataforma (Windows y macOS), con un servidor
+**Model Context Protocol (MCP)** integrado desde el núcleo.
+
+El sistema separa el motor de simulación (`freelectronic-core`) de la
+interfaz gráfica (`freelectronic-gui`) y de la capa de automatización por IA
+(`freelectronic-mcp`), permitiendo que agentes de IA y usuarios humanos
+colaboren sobre el mismo estado del circuito en tiempo real.
+
+El plan maestro de arquitectura está en [`sources/context.md`](sources/context.md).
+
+## Estado del proyecto
+
+- [x] **Sprint 1 — Base CMake + grafo + SPICE headless** (completado)
+- [ ] Sprint 2 — Servidor MCP (7 tools + 2 resources)
+- [ ] Sprint 3 — Co-simulación MCU (simavr / ATmega328P)
+- [ ] Sprint 4 — GUI Qt6 y CI multiplataforma
+
+## Estructura
+
+```text
+core/                    Librería estática freelectronic-core (cero dependencias de UI)
+  include/freelectronic/  circuit.hpp, netlist.hpp, spice_engine.hpp, dynamic_library.hpp
+  src/                     Implementación
+apps/freelectronic-sim/  CLI headless para cargar, traducir y simular circuitos
+examples/                 Circuitos de ejemplo (.circuit.json)
+tests/                   GoogleTest: modelo, netlist y simulación SPICE real
+cmake/                   Resolución de dependencias (vcpkg / FetchContent)
+mcp-server/              (Sprint 2)
+gui/                     (Sprint 4)
+library/                 (Sprint 4)
+```
+
+## Compilación
+
+Requisitos: CMake ≥ 3.24, compilador con C++20 y **libngspice** compartida.
+En Ubuntu/Pop!_OS: `sudo apt install libngspice0-dev`.
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
+cmake --build build -j
+ctest --test-dir build --output-on-failure
+```
+
+`nlohmann/json` y `GoogleTest` se descargan automáticamente con `FetchContent`
+si no están instalados. Con vcpkg se usa el manifiesto [`vcpkg.json`](vcpkg.json):
+
+```bash
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake
+```
+
+Si libngspice no está en una ruta estándar:
+
+```bash
+cmake -S . -B build -DCMAKE_PREFIX_PATH=/ruta/a/prefix
+```
+
+En tiempo de ejecución se puede forzar la librería con la variable de entorno
+`FREELECTRON_NGSPICE_LIBRARY` o con `--library <ruta>` en el CLI.
+
+### Uso del CLI
+
+```bash
+# Ver el deck SPICE generado a partir del grafo JSON
+build/apps/freelectronic-sim/freelectronic-sim \
+    --circuit examples/divider.circuit.json --netlist-only
+
+# Simular 1 ms con paso de 1 us e imprimir las sondas
+build/apps/freelectronic-sim/freelectronic-sim \
+    --circuit examples/divider.circuit.json --duration 1 --step 1
+```
+
+Salida esperada para el divisor de ejemplo (R1=1 kΩ, R2=3 kΩ, V=5 V):
+
+```text
+tiempo simulado: 0.001 s (1011 muestras)
+sonda P_MID [v(n_mid)]: min=3.75 V max=3.75 V avg=3.75 V (n=1011)
+```
+
+## Tipos de componentes soportados en Sprint 1
+
+| Tipo | Parámetros | Pines |
+| --- | --- | --- |
+| `dc_source`, `voltage_source` | `voltage` | `pos`, `neg` |
+| `pulse_source` | `v1`, `v2`, `delay`, `rise`, `fall`, `width`, `period` | `pos`, `neg` |
+| `sin_source` | `amplitude`, `offset`, `frequency` | `pos`, `neg` |
+| `resistor` | `ohms` | `1`, `2` |
+| `capacitor` | `farads` | `1`, `2` |
+| `inductor` | `henries` | `1`, `2` |
+| `led`, `diode` | `vf`, `if_max`, `n` | `anode`, `cathode` |
+| `ground` | — | `node` |
+
+La red llamada `GND` (o `ground`, `0`, `VSS`) se traduce al nodo SPICE `0`.
+
+## Licencia
+
+freelectronic es software libre bajo **GNU GPL v3 o posterior**
+(`GPL-3.0-or-later`). Ver [`LICENSE`](LICENSE) y [`COPYRIGHT`](COPYRIGHT).
+
+Cada archivo fuente incluye:
+
+```text
+SPDX-License-Identifier: GPL-3.0-or-later
+SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
+```
+
+| Dependencia | Licencia | Compatibilidad |
+| --- | --- | --- |
+| libngspice | BSD-like | Compatible (carga dinámica) |
+| simavr | GPLv2-or-later | Compatible |
+| Unicorn Engine | BSD-2-Clause | Compatible |
+| Qt6 | LGPLv3 / GPLv3 | Compatible |
+| nlohmann/json | MIT | Compatible |
+| GoogleTest | BSD-3-Clause | Compatible |
+
+---
+
+Copyright (C) 2026 Dante Castelán Carpinteyro.
