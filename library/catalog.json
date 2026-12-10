@@ -89,6 +89,42 @@
       },
       "required": []
     },
+    "logic.not": {
+      "description": "Inversor lógico (74LS04).",
+      "pins": ["a", "y"],
+      "params": {},
+      "required": []
+    },
+    "logic.and": {
+      "description": "Compuerta AND de 2 entradas (74LS08).",
+      "pins": ["a", "b", "y"],
+      "params": {},
+      "required": []
+    },
+    "logic.or": {
+      "description": "Compuerta OR de 2 entradas (74LS32).",
+      "pins": ["a", "b", "y"],
+      "params": {},
+      "required": []
+    },
+    "logic.xor": {
+      "description": "Compuerta XOR de 2 entradas (74LS86).",
+      "pins": ["a", "b", "y"],
+      "params": {},
+      "required": []
+    },
+    "logic.nand": {
+      "description": "Compuerta NAND de 2 entradas (74LS00).",
+      "pins": ["a", "b", "y"],
+      "params": {},
+      "required": []
+    },
+    "logic.nor": {
+      "description": "Compuerta NOR de 2 entradas (74LS02).",
+      "pins": ["a", "b", "y"],
+      "params": {},
+      "required": []
+    },
     "ground": {
       "description": "Nodo de masa; su pin se fija al nodo SPICE 0.",
       "pins": ["node"],

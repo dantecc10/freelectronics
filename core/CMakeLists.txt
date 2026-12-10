@@ -4,6 +4,7 @@
 set(FREELECTRON_CORE_SOURCES
     src/circuit.cpp
     src/coordinator.cpp
+    src/digital_engine.cpp
     src/dynamic_library.cpp
     src/netlist.cpp
     src/simulation_result.cpp
