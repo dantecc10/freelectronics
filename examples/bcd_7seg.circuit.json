@@ -5,7 +5,7 @@
     "name": "bcd_7seg_74ls",
     "sim_settings": {
       "step_us": 1.0,
-      "logic_family": "TTL_5V"
+      "logic_family": "CMOS_5V"
     }
   },
   "components": [
@@ -313,6 +313,328 @@
         "x": 850,
         "y": 410
       }
+    },
+    {
+      "id": "RSA",
+      "type": "resistor",
+      "params": {
+        "ohms": 330
+      },
+      "ui": {
+        "x": 1000,
+        "y": 100
+      }
+    },
+    {
+      "id": "DSA",
+      "type": "led",
+      "params": {
+        "vf": 1.8,
+        "if_max": 0.02,
+        "color": "red"
+      },
+      "ui": {
+        "x": 1150,
+        "y": 100
+      }
+    },
+    {
+      "id": "R1KA",
+      "type": "resistor",
+      "params": {
+        "ohms": 1000
+      },
+      "ui": {
+        "x": 1000,
+        "y": 500
+      }
+    },
+    {
+      "id": "R2KA",
+      "type": "resistor",
+      "params": {
+        "ohms": 2200
+      },
+      "ui": {
+        "x": 1150,
+        "y": 500
+      }
+    },
+    {
+      "id": "RSB",
+      "type": "resistor",
+      "params": {
+        "ohms": 330
+      },
+      "ui": {
+        "x": 1000,
+        "y": 150
+      }
+    },
+    {
+      "id": "DSB",
+      "type": "led",
+      "params": {
+        "vf": 1.8,
+        "if_max": 0.02,
+        "color": "red"
+      },
+      "ui": {
+        "x": 1150,
+        "y": 150
+      }
+    },
+    {
+      "id": "R1KB",
+      "type": "resistor",
+      "params": {
+        "ohms": 1000
+      },
+      "ui": {
+        "x": 1000,
+        "y": 550
+      }
+    },
+    {
+      "id": "R2KB",
+      "type": "resistor",
+      "params": {
+        "ohms": 2200
+      },
+      "ui": {
+        "x": 1150,
+        "y": 550
+      }
+    },
+    {
+      "id": "RSC",
+      "type": "resistor",
+      "params": {
+        "ohms": 330
+      },
+      "ui": {
+        "x": 1000,
+        "y": 200
+      }
+    },
+    {
+      "id": "DSC",
+      "type": "led",
+      "params": {
+        "vf": 1.8,
+        "if_max": 0.02,
+        "color": "red"
+      },
+      "ui": {
+        "x": 1150,
+        "y": 200
+      }
+    },
+    {
+      "id": "R1KC",
+      "type": "resistor",
+      "params": {
+        "ohms": 1000
+      },
+      "ui": {
+        "x": 1000,
+        "y": 600
+      }
+    },
+    {
+      "id": "R2KC",
+      "type": "resistor",
+      "params": {
+        "ohms": 2200
+      },
+      "ui": {
+        "x": 1150,
+        "y": 600
+      }
+    },
+    {
+      "id": "RSD",
+      "type": "resistor",
+      "params": {
+        "ohms": 330
+      },
+      "ui": {
+        "x": 1000,
+        "y": 250
+      }
+    },
+    {
+      "id": "DSD",
+      "type": "led",
+      "params": {
+        "vf": 1.8,
+        "if_max": 0.02,
+        "color": "red"
+      },
+      "ui": {
+        "x": 1150,
+        "y": 250
+      }
+    },
+    {
+      "id": "R1KD",
+      "type": "resistor",
+      "params": {
+        "ohms": 1000
+      },
+      "ui": {
+        "x": 1000,
+        "y": 650
+      }
+    },
+    {
+      "id": "R2KD",
+      "type": "resistor",
+      "params": {
+        "ohms": 2200
+      },
+      "ui": {
+        "x": 1150,
+        "y": 650
+      }
+    },
+    {
+      "id": "RSE",
+      "type": "resistor",
+      "params": {
+        "ohms": 330
+      },
+      "ui": {
+        "x": 1000,
+        "y": 300
+      }
+    },
+    {
+      "id": "DSE",
+      "type": "led",
+      "params": {
+        "vf": 1.8,
+        "if_max": 0.02,
+        "color": "red"
+      },
+      "ui": {
+        "x": 1150,
+        "y": 300
+      }
+    },
+    {
+      "id": "R1KE",
+      "type": "resistor",
+      "params": {
+        "ohms": 1000
+      },
+      "ui": {
+        "x": 1000,
+        "y": 700
+      }
+    },
+    {
+      "id": "R2KE",
+      "type": "resistor",
+      "params": {
+        "ohms": 2200
+      },
+      "ui": {
+        "x": 1150,
+        "y": 700
+      }
+    },
+    {
+      "id": "RSF",
+      "type": "resistor",
+      "params": {
+        "ohms": 330
+      },
+      "ui": {
+        "x": 1000,
+        "y": 350
+      }
+    },
+    {
+      "id": "DSF",
+      "type": "led",
+      "params": {
+        "vf": 1.8,
+        "if_max": 0.02,
+        "color": "red"
+      },
+      "ui": {
+        "x": 1150,
+        "y": 350
+      }
+    },
+    {
+      "id": "R1KF",
+      "type": "resistor",
+      "params": {
+        "ohms": 1000
+      },
+      "ui": {
+        "x": 1000,
+        "y": 750
+      }
+    },
+    {
+      "id": "R2KF",
+      "type": "resistor",
+      "params": {
+        "ohms": 2200
+      },
+      "ui": {
+        "x": 1150,
+        "y": 750
+      }
+    },
+    {
+      "id": "RSG",
+      "type": "resistor",
+      "params": {
+        "ohms": 330
+      },
+      "ui": {
+        "x": 1000,
+        "y": 400
+      }
+    },
+    {
+      "id": "DSG",
+      "type": "led",
+      "params": {
+        "vf": 1.8,
+        "if_max": 0.02,
+        "color": "red"
+      },
+      "ui": {
+        "x": 1150,
+        "y": 400
+      }
+    },
+    {
+      "id": "R1KG",
+      "type": "resistor",
+      "params": {
+        "ohms": 1000
+      },
+      "ui": {
+        "x": 1000,
+        "y": 800
+      }
+    },
+    {
+      "id": "R2KG",
+      "type": "resistor",
+      "params": {
+        "ohms": 2200
+      },
+      "ui": {
+        "x": 1150,
+        "y": 800
+      }
     }
   ],
   "nets": [
@@ -324,15 +646,6 @@
         "U5O3.a",
         "U6O2.a",
         "U7O1.a"
-      ]
-    },
-    {
-      "name": "GND",
-      "pins": [
-        "D.neg",
-        "C.neg",
-        "B.neg",
-        "A.neg"
       ]
     },
     {
@@ -494,13 +807,17 @@
     {
       "name": "SEG_A",
       "pins": [
-        "U4O2.y"
+        "U4O2.y",
+        "RSA.1",
+        "R1KA.1"
       ]
     },
     {
       "name": "SEG_B",
       "pins": [
-        "U4O3.y"
+        "U4O3.y",
+        "RSB.1",
+        "R1KB.1"
       ]
     },
     {
@@ -513,14 +830,18 @@
     {
       "name": "SEG_C",
       "pins": [
-        "U5O1.y"
+        "U5O1.y",
+        "RSC.1",
+        "R1KC.1"
       ]
     },
     {
       "name": "SEG_E",
       "pins": [
         "U5O2.y",
-        "U5O3.b"
+        "U5O3.b",
+        "RSE.1",
+        "R1KE.1"
       ]
     },
     {
@@ -540,7 +861,9 @@
     {
       "name": "SEG_D",
       "pins": [
-        "U6O1.y"
+        "U6O1.y",
+        "RSD.1",
+        "R1KD.1"
       ]
     },
     {
@@ -560,7 +883,9 @@
     {
       "name": "SEG_F",
       "pins": [
-        "U6O4.y"
+        "U6O4.y",
+        "RSF.1",
+        "R1KF.1"
       ]
     },
     {
@@ -573,7 +898,130 @@
     {
       "name": "SEG_G",
       "pins": [
-        "U7O2.y"
+        "U7O2.y",
+        "RSG.1",
+        "R1KG.1"
+      ]
+    },
+    {
+      "name": "AN_A",
+      "pins": [
+        "RSA.2",
+        "DSA.anode"
+      ]
+    },
+    {
+      "name": "ESP_A",
+      "pins": [
+        "R1KA.2",
+        "R2KA.2"
+      ]
+    },
+    {
+      "name": "AN_B",
+      "pins": [
+        "RSB.2",
+        "DSB.anode"
+      ]
+    },
+    {
+      "name": "ESP_B",
+      "pins": [
+        "R1KB.2",
+        "R2KB.2"
+      ]
+    },
+    {
+      "name": "AN_C",
+      "pins": [
+        "RSC.2",
+        "DSC.anode"
+      ]
+    },
+    {
+      "name": "ESP_C",
+      "pins": [
+        "R1KC.2",
+        "R2KC.2"
+      ]
+    },
+    {
+      "name": "AN_D",
+      "pins": [
+        "RSD.2",
+        "DSD.anode"
+      ]
+    },
+    {
+      "name": "ESP_D",
+      "pins": [
+        "R1KD.2",
+        "R2KD.2"
+      ]
+    },
+    {
+      "name": "AN_E",
+      "pins": [
+        "RSE.2",
+        "DSE.anode"
+      ]
+    },
+    {
+      "name": "ESP_E",
+      "pins": [
+        "R1KE.2",
+        "R2KE.2"
+      ]
+    },
+    {
+      "name": "AN_F",
+      "pins": [
+        "RSF.2",
+        "DSF.anode"
+      ]
+    },
+    {
+      "name": "ESP_F",
+      "pins": [
+        "R1KF.2",
+        "R2KF.2"
+      ]
+    },
+    {
+      "name": "AN_G",
+      "pins": [
+        "RSG.2",
+        "DSG.anode"
+      ]
+    },
+    {
+      "name": "ESP_G",
+      "pins": [
+        "R1KG.2",
+        "R2KG.2"
+      ]
+    },
+    {
+      "name": "GND",
+      "pins": [
+        "D.neg",
+        "C.neg",
+        "B.neg",
+        "A.neg",
+        "DSA.cathode",
+        "R2KA.1",
+        "DSB.cathode",
+        "R2KB.1",
+        "DSC.cathode",
+        "R2KC.1",
+        "DSD.cathode",
+        "R2KD.1",
+        "DSE.cathode",
+        "R2KE.1",
+        "DSF.cathode",
+        "R2KF.1",
+        "DSG.cathode",
+        "R2KG.1"
       ]
     }
   ],
@@ -612,6 +1060,76 @@
       "id": "P_g",
       "target": "SEG_G",
       "type": "digital"
+    },
+    {
+      "id": "P_ESP_A",
+      "target": "ESP_A",
+      "type": "mixed"
+    },
+    {
+      "id": "P_AN_A",
+      "target": "AN_A",
+      "type": "mixed"
+    },
+    {
+      "id": "P_ESP_B",
+      "target": "ESP_B",
+      "type": "mixed"
+    },
+    {
+      "id": "P_AN_B",
+      "target": "AN_B",
+      "type": "mixed"
+    },
+    {
+      "id": "P_ESP_C",
+      "target": "ESP_C",
+      "type": "mixed"
+    },
+    {
+      "id": "P_AN_C",
+      "target": "AN_C",
+      "type": "mixed"
+    },
+    {
+      "id": "P_ESP_D",
+      "target": "ESP_D",
+      "type": "mixed"
+    },
+    {
+      "id": "P_AN_D",
+      "target": "AN_D",
+      "type": "mixed"
+    },
+    {
+      "id": "P_ESP_E",
+      "target": "ESP_E",
+      "type": "mixed"
+    },
+    {
+      "id": "P_AN_E",
+      "target": "AN_E",
+      "type": "mixed"
+    },
+    {
+      "id": "P_ESP_F",
+      "target": "ESP_F",
+      "type": "mixed"
+    },
+    {
+      "id": "P_AN_F",
+      "target": "AN_F",
+      "type": "mixed"
+    },
+    {
+      "id": "P_ESP_G",
+      "target": "ESP_G",
+      "type": "mixed"
+    },
+    {
+      "id": "P_AN_G",
+      "target": "AN_G",
+      "type": "mixed"
     }
   ]
 }

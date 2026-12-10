@@ -1,9 +1,16 @@
 {"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": "project_load_or_create", "arguments": {"path": "./examples/bcd_7seg.circuit.json", "create_if_missing": false}}}
-{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "sim_run", "arguments": {}}}
+{"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "sim_run", "arguments": {"duration_ms": 1}}}
 {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_A"}}}
-{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_B"}}}
-{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_C"}}}
-{"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_D"}}}
-{"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_E"}}}
-{"jsonrpc": "2.0", "id": 8, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_F"}}}
-{"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_G"}}}
+{"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "ESP_A"}}}
+{"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_B"}}}
+{"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "ESP_B"}}}
+{"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_C"}}}
+{"jsonrpc": "2.0", "id": 8, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "ESP_C"}}}
+{"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_D"}}}
+{"jsonrpc": "2.0", "id": 10, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "ESP_D"}}}
+{"jsonrpc": "2.0", "id": 11, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_E"}}}
+{"jsonrpc": "2.0", "id": 12, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "ESP_E"}}}
+{"jsonrpc": "2.0", "id": 13, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_F"}}}
+{"jsonrpc": "2.0", "id": 14, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "ESP_F"}}}
+{"jsonrpc": "2.0", "id": 15, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "SEG_G"}}}
+{"jsonrpc": "2.0", "id": 16, "method": "tools/call", "params": {"name": "probe_read", "arguments": {"target": "ESP_G"}}}
