@@ -5,10 +5,11 @@ add_executable(freelectronic-tests
     circuit_tests.cpp
     netlist_tests.cpp
     spice_engine_tests.cpp
+    mcp_tests.cpp
 )
 
 target_link_libraries(freelectronic-tests
-    PRIVATE freelectronic::core GTest::gtest_main
+    PRIVATE freelectronic::core freelectronic::mcp-core GTest::gtest_main
 )
 
 target_compile_definitions(freelectronic-tests PRIVATE
