@@ -5,6 +5,7 @@
 
 #include "freelectronic/coordinator.hpp"
 #include "freelectronic/digital_engine.hpp"
+#include "freelectronic/mixed_coordinator.hpp"
 #include "freelectronic/netlist.hpp"
 #include "freelectronic/spice_engine.hpp"
 #include "freelectronic_mcp/catalog.hpp"
@@ -473,6 +474,7 @@ Json Server::tool_sim_run(const Json& args) {
     if (duration_ms <= 0.0) {
         return tool_error("duration_ms debe ser positivo");
     }
+    const double step_s = session_.circuit.sim_settings.step_us * 1e-6;
 
     for (const auto& error : session_.circuit.validate()) {
         return tool_error("circuito inválido: " + error);
@@ -488,19 +490,21 @@ Json Server::tool_sim_run(const Json& args) {
         }
     }
     if (has_logic) {
-        const DigitalEngine engine(session_.circuit);
-        const auto digital = engine.run(session_.circuit.sim_settings.step_us * 1e-6);
-        if (!digital.ok) {
-            return tool_error("simulación lógica fallida: " + digital.error);
+        const MixedSignalCoordinator coordinator(session_.circuit);
+        const auto co_result = coordinator.run(duration_ms * 1e-3, 1e-9, step_s);
+        if (!co_result.ok) {
+            return tool_error("simulación lógica fallida: " + co_result.error);
         }
-        session_.last_result = digital.simulation;
+        session_.last_result = co_result.spice;
         session_.has_result = true;
-        return tool_result({{"simulated_time_s", digital.simulation.final_time_s},
-                            {"samples", digital.simulation.time().size()},
-                            {"iterations", digital.iterations},
-                            {"nodes", digital.levels.size()},
-                            {"warnings", Json::array()},
-                            {"breakpoint_hit", false}});
+        Json summary = Json::object();
+        summary["simulated_time_s"] = co_result.spice.final_time_s;
+        summary["samples"] = co_result.spice.time().size();
+        summary["digital_events"] = co_result.digital.event_count;
+        summary["logic_nodes"] = co_result.digital.waveforms.size();
+        summary["warnings"] = Json::array();
+        summary["breakpoint_hit"] = false;
+        return tool_result(summary);
     }
 
     const auto netlist = generate_netlist(session_.circuit);
@@ -509,7 +513,6 @@ Json Server::tool_sim_run(const Json& args) {
     }
 
     std::string error;
-    const double step_s = session_.circuit.sim_settings.step_us * 1e-6;
     std::size_t mcu_transitions = 0;
 
 #ifdef FREELECTRON_HAVE_SIMAVR
