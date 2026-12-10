@@ -20,7 +20,7 @@ El plan maestro de arquitectura está en [`sources/context.md`](sources/context.
 ## Estado del proyecto
 
 - [x] **Sprint 1 — Base CMake + grafo + SPICE headless** (completado)
-- [ ] Sprint 2 — Servidor MCP (7 tools + 2 resources)
+- [x] **Sprint 2 — Servidor MCP (7 tools + 2 resources)** (completado)
 - [ ] Sprint 3 — Co-simulación MCU (simavr / ATmega328P)
 - [ ] Sprint 4 — GUI Qt6 y CI multiplataforma
 
@@ -31,10 +31,11 @@ core/                    Librería estática freelectronic-core (cero dependenci
   include/freelectronic/  circuit.hpp, netlist.hpp, spice_engine.hpp, dynamic_library.hpp
   src/                     Implementación
 apps/freelectronic-sim/  CLI headless para cargar, traducir y simular circuitos
-examples/                 Circuitos de ejemplo (.circuit.json)
-tests/                   GoogleTest: modelo, netlist y simulación SPICE real
+mcp-server/              Servidor MCP (JSON-RPC 2.0 sobre stdio): tools y resources
+library/catalog.json     Catálogo declarativo de componentes, pines y parámetros
+examples/                Circuitos y sesiones MCP de ejemplo
+tests/                   GoogleTest: modelo, netlist, SPICE real y servidor MCP
 cmake/                   Resolución de dependencias (vcpkg / FetchContent)
-mcp-server/              (Sprint 2)
 gui/                     (Sprint 4)
 library/                 (Sprint 4)
 ```
@@ -84,6 +85,31 @@ Salida esperada para el divisor de ejemplo (R1=1 kΩ, R2=3 kΩ, V=5 V):
 tiempo simulado: 0.001 s (1011 muestras)
 sonda P_MID [v(n_mid)]: min=3.75 V max=3.75 V avg=3.75 V (n=1011)
 ```
+
+## Servidor MCP
+
+`freelectronic-mcp` habla JSON-RPC 2.0 por **stdio** (un mensaje por línea).
+Expone `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list` y
+`resources/read`. En Windows, stdio se abre en modo binario para evitar la
+traducción `\n` → `\r\n`.
+
+**Tools (7):** `project_load_or_create`, `component_upsert`, `net_connect`,
+`net_disconnect`, `mcu_flash`, `sim_run`, `probe_read`.
+
+**Resources (2):** `freelectronic://circuit/state` (circuito + estados eléctricos
+en vivo) y `freelectronic://catalog/components` (catálogo de componentes).
+
+Ejemplo de sesión mínima:
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+  '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+  | build/mcp-server/freelectronic-mcp
+```
+
+Hay una sesión completa (construcción de circuito, simulación y lectura de
+sonda) en [`examples/mcp_session.jsonl`](examples/mcp_session.jsonl).
 
 ## Tipos de componentes soportados en Sprint 1
 
