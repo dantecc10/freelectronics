@@ -3,11 +3,11 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic/digital_engine.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics/digital_engine.hpp"
+#include "freelectronics/spice_engine.hpp"
 
-namespace freelectronic {
+namespace freelectronics {
 
 /// Coordina un grafo lógico con retardos y su carga analógica (LEDs, divisores...).
 class MixedSignalCoordinator {
@@ -30,4 +30,4 @@ private:
     Circuit circuit_;
 };
 
-}  // namespace freelectronic
+}  // namespace freelectronics

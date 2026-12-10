@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/spice_engine.hpp"
 
-#include "freelectronic/dynamic_library.hpp"
+#include "freelectronics/dynamic_library.hpp"
 
 #include <ngspice/sharedspice.h>
 
@@ -15,7 +15,7 @@
 #include <mutex>
 #include <vector>
 
-namespace freelectronic {
+namespace freelectronics {
 namespace {
 
 const char* kSymbolInit = "ngSpice_Init";
@@ -28,7 +28,7 @@ const char* kSymbolRunning = "ngSpice_running";
 
 std::vector<std::filesystem::path> library_candidates() {
     std::vector<std::filesystem::path> candidates;
-    if (const char* env = std::getenv("FREELECTRON_NGSPICE_LIBRARY")) {
+    if (const char* env = std::getenv("FREELECTRONICS_NGSPICE_LIBRARY")) {
         candidates.emplace_back(env);
     }
     candidates.emplace_back("libngspice" + DynamicLibrary::default_extension());
@@ -305,4 +305,4 @@ std::string SpiceEngine::output() const {
     return impl_->output_log;
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

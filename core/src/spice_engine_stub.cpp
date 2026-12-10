@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/spice_engine.hpp"
 
-namespace freelectronic {
+namespace freelectronics {
 
 struct SpiceEngine::Impl {};
 
@@ -40,4 +40,4 @@ std::string SpiceEngine::output() const {
     return {};
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

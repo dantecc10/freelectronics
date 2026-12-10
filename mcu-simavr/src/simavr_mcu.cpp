@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic_mcu/simavr_mcu.hpp"
+#include "freelectronics_mcu/simavr_mcu.hpp"
 
 extern "C" {
 #include <simavr/avr_ioport.h>
@@ -25,7 +25,7 @@ extern "C" {
     #include <unistd.h>
 #endif
 
-namespace freelectronic::mcu {
+namespace freelectronics::mcu {
 namespace {
 
 /// "PB5" -> ('B', 5). También acepta "PORTB5".
@@ -262,4 +262,4 @@ double SimAvrMcu::current_time_s() const {
            static_cast<double>(std::max<std::uint32_t>(impl_->avr->frequency, 1));
 }
 
-}  // namespace freelectronic::mcu
+}  // namespace freelectronics::mcu

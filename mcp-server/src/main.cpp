@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic_mcp/server.hpp"
+#include "freelectronics_mcp/server.hpp"
 
 #include <iostream>
 #include <string>
@@ -28,21 +28,21 @@ void configure_binary_stdio() {
 int main() {
     configure_binary_stdio();
 
-    freelectronic::mcp::Server server;
+    freelectronics::mcp::Server server;
     std::string line;
     while (std::getline(std::cin, line)) {
         if (line.empty()) {
             continue;
         }
         try {
-            const auto request = freelectronic::Json::parse(line);
+            const auto request = freelectronics::Json::parse(line);
             const auto response = server.handle(request);
             if (!response.is_null()) {
                 std::cout << response.dump() << '\n';
                 std::cout.flush();
             }
-        } catch (const freelectronic::Json::exception& e) {
-            const freelectronic::Json error = {
+        } catch (const freelectronics::Json::exception& e) {
+            const freelectronics::Json error = {
                 {"jsonrpc", "2.0"}, {"id", nullptr},
                 {"error", {{"code", -32700}, {"message", std::string("parse error: ") + e.what()}}}};
             std::cout << error.dump() << '\n';

@@ -3,20 +3,20 @@
 
 #include <gtest/gtest.h>
 
-#include "freelectronic/netlist.hpp"
+#include "freelectronics/netlist.hpp"
 
 #include <algorithm>
 #include <string>
 #include <string_view>
 #include <vector>
 
-using namespace freelectronic;
+using namespace freelectronics;
 
 namespace {
 
 Json circuit_json() {
     return Json::parse(R"({
-      "generator": "freelectronic",
+      "generator": "freelectronics",
       "schema_version": "1.0.0",
       "metadata": { "name": "divisor", "sim_settings": { "step_us": 1.0 } },
       "components": [

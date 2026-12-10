@@ -3,21 +3,21 @@
 
 #include <gtest/gtest.h>
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic/netlist.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics/netlist.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <string>
 
-using namespace freelectronic;
+using namespace freelectronics;
 
 namespace {
 
 SpiceEngine make_engine() {
     SpiceEngine engine;
-    engine.set_library_path(FREELECTRON_TEST_NGSPICE_LIBRARY);
+    engine.set_library_path(FREELECTRONICS_TEST_NGSPICE_LIBRARY);
     return engine;
 }
 
@@ -32,7 +32,7 @@ SimulationResult run_circuit(const Json& j, double stop_s = 0.005, double step_s
 
 Json divider_json() {
     return Json::parse(R"({
-      "generator": "freelectronic", "schema_version": "1.0.0",
+      "generator": "freelectronics", "schema_version": "1.0.0",
       "metadata": { "name": "divisor" },
       "components": [
         { "id": "V1", "type": "dc_source", "params": { "voltage": 5.0 } },

@@ -3,16 +3,16 @@ SPDX-License-Identifier: GPL-3.0-or-later
 SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 -->
 
-# freelectronic
+# freelectronics
 
 Suite de simulación electrónica de código abierto (alternativa libre a
 Proteus VSM), diseñada con enfoque **Headless-First**, **Linux-first** y
 soporte nativo multiplataforma (Windows y macOS), con un servidor
 **Model Context Protocol (MCP)** integrado desde el núcleo.
 
-El sistema separa el motor de simulación (`freelectronic-core`) de la
-interfaz gráfica (`freelectronic-gui`) y de la capa de automatización por IA
-(`freelectronic-mcp`), permitiendo que agentes de IA y usuarios humanos
+El sistema separa el motor de simulación (`freelectronics-core`) de la
+interfaz gráfica (`freelectronics-gui`) y de la capa de automatización por IA
+(`freelectronics-mcp`), permitiendo que agentes de IA y usuarios humanos
 colaboren sobre el mismo estado del circuito en tiempo real.
 
 El plan maestro de arquitectura está en [`sources/context.md`](sources/context.md).
@@ -27,10 +27,10 @@ El plan maestro de arquitectura está en [`sources/context.md`](sources/context.
 ## Estructura
 
 ```text
-core/                    Librería estática freelectronic-core (cero dependencias de UI)
-  include/freelectronic/  circuit.hpp, netlist.hpp, spice_engine.hpp, dynamic_library.hpp
+core/                    Librería estática freelectronics-core (cero dependencias de UI)
+  include/freelectronics/  circuit.hpp, netlist.hpp, spice_engine.hpp, dynamic_library.hpp
   src/                     Implementación
-apps/freelectronic-sim/  CLI headless para cargar, traducir y simular circuitos
+apps/freelectronics-sim/  CLI headless para cargar, traducir y simular circuitos
 core/src/digital_engine.cpp  Motor lógico combinacional 74XX/CMOS
 mcp-server/              Servidor MCP (JSON-RPC 2.0 sobre stdio): tools y resources
 mcu-simavr/              Backend AVR (simavr) tras McuInterface
@@ -54,8 +54,8 @@ Opcional (Sprint 3): `sudo apt install libsimavr-dev libelf-dev`. Sin simavr,
 el proyecto compila igual y solo se deshabilita la co-simulación MCU.
 
 Opcional (Sprint 4): `sudo apt install qt6-base-dev`. Sin Qt6 no se compila
-`freelectronic-gui`. Sin libngspice se puede forzar
-`-DFREELECTRON_REQUIRE_NGSPICE=OFF` y el core usa un stub sin simulación.
+`freelectronics-gui`. Sin libngspice se puede forzar
+`-DFREELECTRONICS_REQUIRE_NGSPICE=OFF` y el core usa un stub sin simulación.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
@@ -77,17 +77,17 @@ cmake -S . -B build -DCMAKE_PREFIX_PATH=/ruta/a/prefix
 ```
 
 En tiempo de ejecución se puede forzar la librería con la variable de entorno
-`FREELECTRON_NGSPICE_LIBRARY` o con `--library <ruta>` en el CLI.
+`FREELECTRONICS_NGSPICE_LIBRARY` o con `--library <ruta>` en el CLI.
 
 ### Uso del CLI
 
 ```bash
 # Ver el deck SPICE generado a partir del grafo JSON
-build/apps/freelectronic-sim/freelectronic-sim \
+build/apps/freelectronics-sim/freelectronics-sim \
     --circuit examples/divider.circuit.json --netlist-only
 
 # Simular 1 ms con paso de 1 us e imprimir las sondas
-build/apps/freelectronic-sim/freelectronic-sim \
+build/apps/freelectronics-sim/freelectronics-sim \
     --circuit examples/divider.circuit.json --duration 1 --step 1
 ```
 
@@ -100,7 +100,7 @@ sonda P_MID [v(n_mid)]: min=3.75 V max=3.75 V avg=3.75 V (n=1011)
 
 ## Servidor MCP
 
-`freelectronic-mcp` habla JSON-RPC 2.0 por **stdio** (un mensaje por línea).
+`freelectronics-mcp` habla JSON-RPC 2.0 por **stdio** (un mensaje por línea).
 Expone `initialize`, `ping`, `tools/list`, `tools/call`, `resources/list` y
 `resources/read`. En Windows, stdio se abre en modo binario para evitar la
 traducción `\n` → `\r\n`.
@@ -108,8 +108,8 @@ traducción `\n` → `\r\n`.
 **Tools (7):** `project_load_or_create`, `component_upsert`, `net_connect`,
 `net_disconnect`, `mcu_flash`, `sim_run`, `probe_read`.
 
-**Resources (2):** `freelectronic://circuit/state` (circuito + estados eléctricos
-en vivo) y `freelectronic://catalog/components` (catálogo de componentes).
+**Resources (2):** `freelectronics://circuit/state` (circuito + estados eléctricos
+en vivo) y `freelectronics://catalog/components` (catálogo de componentes).
 
 Ejemplo de sesión mínima:
 
@@ -117,7 +117,7 @@ Ejemplo de sesión mínima:
 printf '%s\n' \
   '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
-  | build/mcp-server/freelectronic-mcp
+  | build/mcp-server/freelectronics-mcp
 ```
 
 Hay una sesión completa (construcción de circuito, simulación y lectura de
@@ -160,7 +160,7 @@ Ejemplo real: el decodificador **BCD → 7 segmentos con 8 chips 74LS** del
 repositorio `digital-design` (29 compuertas + 7 LEDs + 14 resistencias):
 
 ```bash
-build/mcp-server/freelectronic-mcp < examples/mcp_bcd_7seg_session.jsonl
+build/mcp-server/freelectronics-mcp < examples/mcp_bcd_7seg_session.jsonl
 # DIP 0101 → segmentos encendidos: acdfg (dígito 5)
 # ESP_A..G (divisores 1k/2.2k) → ~3.26 V en los segmentos encendidos
 ```
@@ -176,7 +176,7 @@ Pruebas incluidas:
 
 ## Co-simulación MCU (Sprint 3)
 
-`McuInterface` (`core/include/freelectronic/mcu_interface.hpp`) abstrae el
+`McuInterface` (`core/include/freelectronics/mcu_interface.hpp`) abstrae el
 emulador; `SimAvrMcu` (`mcu-simavr/`) lo implementa con simavr. El
 `Coordinator` avanza el CPU en pasos de Δt, captura los cambios de PORTx y
 inyecta cada salida digital en el deck SPICE como una fuente **PWL con
@@ -187,7 +187,7 @@ Ejemplo: blink en ATmega328P con resistencia y LED:
 
 ```bash
 # Con el servidor MCP, desde la raíz del repo:
-build-sprint3/mcp-server/freelectronic-mcp < examples/mcp_blink_session.jsonl
+build-sprint3/mcp-server/freelectronics-mcp < examples/mcp_blink_session.jsonl
 ```
 
 Resultado esperado: `mcu_transitions=4` y la sonda `NET_LED` conmuta a
@@ -203,26 +203,26 @@ avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -Os \
 
 ## Interfaz gráfica y CI (Sprint 4)
 
-`freelectronic-gui` usa Qt6 Widgets con `QGraphicsView`:
+`freelectronics-gui` usa Qt6 Widgets con `QGraphicsView`:
 
 - Abrir/guardar `.circuit.json` y renderizar componentes, pines y cables.
 - Simulación local y coloreado de redes según el voltaje; LEDs encendidos/apagados.
 - Conexión al servidor MCP por `QProcess` (JSON-RPC 2.0 por stdio): sincroniza
   el circuito con `project_load_or_create`, ejecuta `sim_run` y lee
-  `freelectronic://circuit/state` para reflejar el estado en vivo.
+  `freelectronics://circuit/state` para reflejar el estado en vivo.
 
 ```bash
-QT_QPA_PLATFORM=offscreen build/gui/freelectronic-gui   # modo sin pantalla
+QT_QPA_PLATFORM=offscreen build/gui/freelectronics-gui   # modo sin pantalla
 ```
 
 El workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) compila
 y ejecuta `ctest` en Ubuntu, Windows y macOS con vcpkg. En Windows/macOS, donde
-no hay ngspice/simavr del sistema, se usa el stub (`FREELECTRON_REQUIRE_NGSPICE=OFF`)
+no hay ngspice/simavr del sistema, se usa el stub (`FREELECTRONICS_REQUIRE_NGSPICE=OFF`)
 y se deshabilita el backend AVR; las pruebas del núcleo, red y MCP siguen corriendo.
 
 ## Licencia
 
-freelectronic es software libre bajo **GNU GPL v3 o posterior**
+freelectronics es software libre bajo **GNU GPL v3 o posterior**
 (`GPL-3.0-or-later`). Ver [`LICENSE`](LICENSE) y [`COPYRIGHT`](COPYRIGHT).
 
 Cada archivo fuente incluye:

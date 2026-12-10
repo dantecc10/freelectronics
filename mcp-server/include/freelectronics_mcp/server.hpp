@@ -3,10 +3,10 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic_mcp/session.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics_mcp/session.hpp"
 
-namespace freelectronic::mcp {
+namespace freelectronics::mcp {
 
 /// Servidor MCP sobre JSON-RPC 2.0. El transporte (stdio) vive en main.cpp.
 class Server {
@@ -41,4 +41,4 @@ private:
     Json catalog_resource() const;
 };
 
-}  // namespace freelectronic::mcp
+}  // namespace freelectronics::mcp

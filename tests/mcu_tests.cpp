@@ -3,25 +3,25 @@
 
 #include <gtest/gtest.h>
 
-#include "freelectronic/coordinator.hpp"
-#include "freelectronic_mcu/simavr_mcu.hpp"
+#include "freelectronics/coordinator.hpp"
+#include "freelectronics_mcu/simavr_mcu.hpp"
 
 #include <algorithm>
 #include <cmath>
 #include <set>
 
-#ifndef FREELECTRON_TEST_BLINK_ELF
-    #define FREELECTRON_TEST_BLINK_ELF ""
+#ifndef FREELECTRONICS_TEST_BLINK_ELF
+    #define FREELECTRONICS_TEST_BLINK_ELF ""
 #endif
 
-using namespace freelectronic;
-using namespace freelectronic::mcu;
+using namespace freelectronics;
+using namespace freelectronics::mcu;
 
 namespace {
 
 Json blink_circuit() {
     return Json::parse(R"({
-      "generator": "freelectronic", "schema_version": "1.0.0",
+      "generator": "freelectronics", "schema_version": "1.0.0",
       "metadata": { "name": "blink_led", "sim_settings": { "step_us": 1.0 } },
       "components": [
         { "id": "U1", "type": "mcu.atmega328p", "params": { "clock_hz": 16000000 } },
@@ -42,7 +42,7 @@ Json blink_circuit() {
 TEST(McuTest, SimavrLoadsBlinkFirmwareAndTogglesPb5) {
     SimAvrMcu mcu;
     std::string error;
-    ASSERT_TRUE(mcu.load_firmware(FREELECTRON_TEST_BLINK_ELF, 16000000, &error)) << error;
+    ASSERT_TRUE(mcu.load_firmware(FREELECTRONICS_TEST_BLINK_ELF, 16000000, &error)) << error;
     EXPECT_EQ(mcu.mcu_type(), "atmega328p");
 
     std::vector<PinTransition> transitions;
@@ -67,7 +67,7 @@ TEST(McuTest, CoordinatorDrivesLedWithBlinkWaveform) {
 
     auto mcu = std::make_shared<SimAvrMcu>();
     std::string error;
-    ASSERT_TRUE(mcu->load_firmware(FREELECTRON_TEST_BLINK_ELF, 16000000, &error)) << error;
+    ASSERT_TRUE(mcu->load_firmware(FREELECTRONICS_TEST_BLINK_ELF, 16000000, &error)) << error;
 
     McuBinding binding;
     binding.component_id = "U1";

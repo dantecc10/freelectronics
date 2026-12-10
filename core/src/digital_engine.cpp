@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/digital_engine.hpp"
+#include "freelectronics/digital_engine.hpp"
 
-#include "freelectronic/netlist.hpp"
+#include "freelectronics/netlist.hpp"
 
 #include <algorithm>
 #include <cstdint>
@@ -13,7 +13,7 @@
 #include <tuple>
 #include <utility>
 
-namespace freelectronic {
+namespace freelectronics {
 namespace {
 
 enum class GateKind { Not, And, Or, Xor, Nand, Nor, Unknown };
@@ -356,4 +356,4 @@ DigitalEngine::TimedResult DigitalEngine::run_timed(double duration_s, double st
     return result;
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

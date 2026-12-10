@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic_mcp/server.hpp"
+#include "freelectronics_mcp/server.hpp"
 
-#include "freelectronic/coordinator.hpp"
-#include "freelectronic/digital_engine.hpp"
-#include "freelectronic/mixed_coordinator.hpp"
-#include "freelectronic/netlist.hpp"
-#include "freelectronic/spice_engine.hpp"
-#include "freelectronic_mcp/catalog.hpp"
+#include "freelectronics/coordinator.hpp"
+#include "freelectronics/digital_engine.hpp"
+#include "freelectronics/mixed_coordinator.hpp"
+#include "freelectronics/netlist.hpp"
+#include "freelectronics/spice_engine.hpp"
+#include "freelectronics_mcp/catalog.hpp"
 
-#ifdef FREELECTRON_HAVE_SIMAVR
-    #include "freelectronic_mcu/simavr_mcu.hpp"
+#ifdef FREELECTRONICS_HAVE_SIMAVR
+    #include "freelectronics_mcu/simavr_mcu.hpp"
 #endif
 
 #include <algorithm>
@@ -25,7 +25,7 @@
 #include <string>
 #include <vector>
 
-namespace freelectronic::mcp {
+namespace freelectronics::mcp {
 namespace {
 
 Json text_content(const std::string& text, bool is_error = false) {
@@ -178,11 +178,11 @@ Json tools_schema() {
 
 Json resources_schema() {
     return Json::array({
-        {{"uri", "freelectronic://circuit/state"},
+        {{"uri", "freelectronics://circuit/state"},
          {"name", "Estado del circuito"},
          {"description", "Circuito actual enriquecido con estados eléctricos en vivo."},
          {"mimeType", "application/json"}},
-        {{"uri", "freelectronic://catalog/components"},
+        {{"uri", "freelectronics://catalog/components"},
          {"name", "Catálogo de componentes"},
          {"description", "Esquema de componentes soportados, pines y parámetros válidos."},
          {"mimeType", "application/json"}},
@@ -219,7 +219,7 @@ Json Server::handle(const Json& request) {
                         {"protocolVersion", protocol_version},
                         {"capabilities", {{"tools", {{"listChanged", false}}},
                                           {"resources", {{"subscribe", false}, {"listChanged", false}}}}},
-                        {"serverInfo", {{"name", "freelectronic-mcp"}, {"version", "0.1.0"}}},
+                        {"serverInfo", {{"name", "freelectronics-mcp"}, {"version", "0.1.0"}}},
                     }}};
         }
         if (method == "tools/list") {
@@ -515,7 +515,7 @@ Json Server::tool_sim_run(const Json& args) {
     std::string error;
     std::size_t mcu_transitions = 0;
 
-#ifdef FREELECTRON_HAVE_SIMAVR
+#ifdef FREELECTRONICS_HAVE_SIMAVR
     std::vector<const Component*> mcu_components;
     for (const auto& component : session_.circuit.components) {
         if (component.type.rfind("mcu.", 0) == 0) {
@@ -718,10 +718,10 @@ Json Server::tool_probe_read(const Json& args) const {
 }
 
 Json Server::read_resource(const std::string& uri) const {
-    if (uri == "freelectronic://circuit/state") {
+    if (uri == "freelectronics://circuit/state") {
         return circuit_state_resource();
     }
-    if (uri == "freelectronic://catalog/components") {
+    if (uri == "freelectronics://catalog/components") {
         return catalog_resource();
     }
     throw std::invalid_argument("resource desconocida: '" + uri + "'");
@@ -780,7 +780,7 @@ Json Server::circuit_state_resource() const {
     }
     state["live_state"] = std::move(live);
 
-    return {{"contents", Json::array({{{"uri", "freelectronic://circuit/state"},
+    return {{"contents", Json::array({{{"uri", "freelectronics://circuit/state"},
                                        {"mimeType", "application/json"},
                                        {"text", state.dump(2)}}})}};
 }
@@ -791,9 +791,9 @@ Json Server::catalog_resource() const {
     if (!error.empty()) {
         throw std::runtime_error(error);
     }
-    return {{"contents", Json::array({{{"uri", "freelectronic://catalog/components"},
+    return {{"contents", Json::array({{{"uri", "freelectronics://catalog/components"},
                                        {"mimeType", "application/json"},
                                        {"text", catalog.dump(2)}}})}};
 }
 
-}  // namespace freelectronic::mcp
+}  // namespace freelectronics::mcp

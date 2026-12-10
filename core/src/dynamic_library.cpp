@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/dynamic_library.hpp"
+#include "freelectronics/dynamic_library.hpp"
 
 #ifdef _WIN32
     #include <windows.h>
@@ -9,7 +9,7 @@
     #include <dlfcn.h>
 #endif
 
-namespace freelectronic {
+namespace freelectronics {
 
 DynamicLibrary::DynamicLibrary(const std::filesystem::path& path) {
 #ifdef _WIN32
@@ -81,4 +81,4 @@ std::string DynamicLibrary::default_extension() {
 #endif
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

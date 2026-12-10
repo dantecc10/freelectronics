@@ -3,9 +3,9 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic_gui/circuit_scene.hpp"
-#include "freelectronic_gui/mcp_client.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics_gui/circuit_scene.hpp"
+#include "freelectronics_gui/mcp_client.hpp"
 
 #include <QMainWindow>
 
@@ -15,13 +15,16 @@ class QGraphicsView;
 class QPlainTextEdit;
 class QLabel;
 
-namespace freelectronic::gui {
+namespace freelectronics::gui {
 
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
     explicit MainWindow(QWidget* parent = nullptr);
+
+    /// Abre un circuito al arrancar (útil para `freelectronics-gui archivo.circuit.json`).
+    bool open_circuit_file(const QString& path);
 
 private slots:
     void open_circuit();
@@ -43,4 +46,4 @@ private:
     McpClient mcp_;
 };
 
-}  // namespace freelectronic::gui
+}  // namespace freelectronics::gui

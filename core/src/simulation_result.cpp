@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/spice_engine.hpp"
 
-namespace freelectronic {
+namespace freelectronics {
 
 const std::vector<double>* SimulationResult::vector(std::string_view name) const {
     const auto it = vectors.find(std::string(name));
@@ -15,4 +15,4 @@ std::vector<double> SimulationResult::time() const {
     return values != nullptr ? *values : std::vector<double>{};
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

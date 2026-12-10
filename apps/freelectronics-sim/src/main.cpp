@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic/netlist.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics/netlist.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <algorithm>
 #include <format>
@@ -87,7 +87,7 @@ Summary summarize(const std::vector<double>& values) {
 }  // namespace
 
 int main(int argc, char** argv) {
-    using namespace freelectronic;
+    using namespace freelectronics;
 
     try {
         const auto parsed = parse(argc, argv);

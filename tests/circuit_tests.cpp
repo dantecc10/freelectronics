@@ -3,19 +3,19 @@
 
 #include <gtest/gtest.h>
 
-#include "freelectronic/circuit.hpp"
+#include "freelectronics/circuit.hpp"
 
 #include <algorithm>
 #include <stdexcept>
 #include <string>
 
-using namespace freelectronic;
+using namespace freelectronics;
 
 namespace {
 
 Json sample_json() {
     return Json::parse(R"({
-      "generator": "freelectronic",
+      "generator": "freelectronics",
       "schema_version": "1.0.0",
       "metadata": {
         "name": "blink_atmega328p",
@@ -61,7 +61,7 @@ TEST(CircuitTest, JsonRoundTripPreservesTopologyAndUi) {
     EXPECT_EQ(circuit.components.front().ui->x, 100);
 
     const Json round_trip = circuit.to_json();
-    EXPECT_EQ(round_trip.at("generator"), "freelectronic");
+    EXPECT_EQ(round_trip.at("generator"), "freelectronics");
     EXPECT_EQ(round_trip.at("components").size(), 3);
     EXPECT_EQ(round_trip.at("nets").at(0).at("pins").at(0), "V1.pos");
     EXPECT_EQ(Circuit::from_json(round_trip).to_json(), round_trip);

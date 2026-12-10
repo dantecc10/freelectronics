@@ -3,15 +3,15 @@
 
 #include <gtest/gtest.h>
 
-#include "freelectronic_mcp/server.hpp"
+#include "freelectronics_mcp/server.hpp"
 
 #include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <string>
 
-using namespace freelectronic;
-using namespace freelectronic::mcp;
+using namespace freelectronics;
+using namespace freelectronics::mcp;
 
 namespace {
 
@@ -37,7 +37,7 @@ Json tool_payload(const Json& result) {
 }
 
 std::filesystem::path temp_project() {
-    const auto dir = std::filesystem::temp_directory_path() / "freelectronic_mcp_sprint2";
+    const auto dir = std::filesystem::temp_directory_path() / "freelectronics_mcp_sprint2";
     std::filesystem::create_directories(dir);
     return dir / "test.circuit.json";
 }
@@ -74,7 +74,7 @@ TEST(McpTest, InitializeAdvertisesToolsAndResources) {
     Server server;
     const auto result = request(server, "initialize");
     EXPECT_EQ(result.at("protocolVersion"), Server::protocol_version);
-    EXPECT_EQ(result.at("serverInfo").at("name"), "freelectronic-mcp");
+    EXPECT_EQ(result.at("serverInfo").at("name"), "freelectronics-mcp");
     EXPECT_TRUE(result.at("capabilities").contains("tools"));
     EXPECT_TRUE(result.at("capabilities").contains("resources"));
 }
@@ -94,8 +94,8 @@ TEST(McpTest, ListsSevenToolsAndTwoResources) {
 
     const auto resources = request(server, "resources/list").at("resources");
     ASSERT_EQ(resources.size(), 2);
-    EXPECT_EQ(resources.at(0).at("uri"), "freelectronic://circuit/state");
-    EXPECT_EQ(resources.at(1).at("uri"), "freelectronic://catalog/components");
+    EXPECT_EQ(resources.at(0).at("uri"), "freelectronics://circuit/state");
+    EXPECT_EQ(resources.at(1).at("uri"), "freelectronics://catalog/components");
 }
 
 TEST(McpTest, BuildsCircuitThroughToolsAndReadsItBack) {
@@ -103,7 +103,7 @@ TEST(McpTest, BuildsCircuitThroughToolsAndReadsItBack) {
     build_divider(server);
 
     const auto result = request(server, "resources/read",
-                                {{"uri", "freelectronic://circuit/state"}});
+                                {{"uri", "freelectronics://circuit/state"}});
     const auto text = result.at("contents").at(0).at("text").get<std::string>();
     const Json state = Json::parse(text);
     EXPECT_EQ(state.at("components").size(), 3);
@@ -115,7 +115,7 @@ TEST(McpTest, BuildsCircuitThroughToolsAndReadsItBack) {
 TEST(McpTest, CatalogResourceExposesPinsAndParams) {
     Server server;
     const auto result = request(server, "resources/read",
-                                {{"uri", "freelectronic://catalog/components"}});
+                                {{"uri", "freelectronics://catalog/components"}});
     const Json catalog = Json::parse(result.at("contents").at(0).at("text").get<std::string>());
     ASSERT_TRUE(catalog.at("components").contains("resistor"));
     EXPECT_EQ(catalog.at("components").at("resistor").at("pins").at(0), "1");
@@ -143,7 +143,7 @@ TEST(McpTest, ComponentUpsertValidatesCatalog) {
     EXPECT_FALSE(tool_payload(result).at("created").get<bool>());
 }
 
-#ifdef FREELECTRON_HAVE_SPICE
+#ifdef FREELECTRONICS_HAVE_SPICE
 
 TEST(McpTest, SimRunAndProbeReadReturnElectricalMetrics) {
     Server server;
@@ -231,7 +231,7 @@ TEST(McpTest, ProtocolErrorsAreReported) {
     EXPECT_TRUE(notification.is_null());
 }
 
-#ifdef FREELECTRON_HAVE_SIMAVR
+#ifdef FREELECTRONICS_HAVE_SIMAVR
 
 TEST(McpTest, SimRunCoSimulatesFlashedBlinkFirmware) {
     Server server;
@@ -253,7 +253,7 @@ TEST(McpTest, SimRunCoSimulatesFlashedBlinkFirmware) {
 
     auto result = call_tool(server, "mcu_flash",
                             {{"component_id", "U1"},
-                             {"firmware_path", FREELECTRON_BLINK_ELF}});
+                             {"firmware_path", FREELECTRONICS_BLINK_ELF}});
     ASSERT_FALSE(result.value("isError", false)) << result.dump();
 
     result = call_tool(server, "sim_run", {{"duration_ms", 30.0}});

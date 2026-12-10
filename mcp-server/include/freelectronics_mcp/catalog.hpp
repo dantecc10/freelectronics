@@ -3,12 +3,12 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
+#include "freelectronics/circuit.hpp"
 
 #include <string>
 #include <vector>
 
-namespace freelectronic::mcp {
+namespace freelectronics::mcp {
 
 /// Devuelve el catálogo declarativo (library/catalog.json). Se cachea tras el primer acceso.
 Json load_catalog(std::string* error = nullptr);
@@ -22,4 +22,4 @@ std::vector<std::string> catalog_pins(const std::string& type);
 /// Valida los parámetros required del tipo contra el catálogo.
 std::vector<std::string> validate_params(const std::string& type, const Json& params);
 
-}  // namespace freelectronic::mcp
+}  // namespace freelectronics::mcp

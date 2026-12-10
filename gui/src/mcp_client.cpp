@@ -1,14 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic_gui/mcp_client.hpp"
+#include "freelectronics_gui/mcp_client.hpp"
 
 #include <QByteArray>
 #include <QProcess>
 
 #include <string>
 
-namespace freelectronic::gui {
+namespace freelectronics::gui {
 
 McpClient::McpClient(QObject* parent)
     : QObject(parent), process_(std::make_unique<QProcess>(this)) {}
@@ -132,4 +132,4 @@ Json McpClient::read_resource(const QString& uri, QString* error) {
     return Json::parse(contents.at(0).at("text").get<std::string>());
 }
 
-}  // namespace freelectronic::gui
+}  // namespace freelectronics::gui

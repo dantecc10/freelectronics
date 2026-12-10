@@ -3,8 +3,8 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <QGraphicsScene>
 
@@ -16,7 +16,7 @@ class QGraphicsLineItem;
 class QGraphicsEllipseItem;
 class QGraphicsTextItem;
 
-namespace freelectronic::gui {
+namespace freelectronics::gui {
 
 /// Lienzo QGraphicsScene que renderiza el grafo y colorea redes con resultados en vivo.
 class CircuitScene : public QGraphicsScene {
@@ -44,4 +44,4 @@ private:
     Circuit circuit_;
 };
 
-}  // namespace freelectronic::gui
+}  // namespace freelectronics::gui

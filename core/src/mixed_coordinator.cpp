@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/mixed_coordinator.hpp"
+#include "freelectronics/mixed_coordinator.hpp"
 
-#include "freelectronic/netlist.hpp"
+#include "freelectronics/netlist.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -11,7 +11,7 @@
 #include <set>
 #include <sstream>
 
-namespace freelectronic {
+namespace freelectronics {
 namespace {
 
 std::string identifier(std::string_view text) {
@@ -132,4 +132,4 @@ MixedSignalCoordinator::Result MixedSignalCoordinator::run(double duration_s, do
     return result;
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

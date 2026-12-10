@@ -11,7 +11,7 @@
 include(FetchContent)
 
 find_package(nlohmann_json 3.11 QUIET)
-if(NOT nlohmann_json_FOUND AND FREELECTRON_USE_FETCHCONTENT)
+if(NOT nlohmann_json_FOUND AND FREELECTRONICS_USE_FETCHCONTENT)
     message(STATUS "nlohmann_json no encontrado; obteniendo con FetchContent")
     FetchContent_Declare(nlohmann_json
         URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
@@ -20,12 +20,12 @@ if(NOT nlohmann_json_FOUND AND FREELECTRON_USE_FETCHCONTENT)
     )
     FetchContent_MakeAvailable(nlohmann_json)
 elseif(NOT nlohmann_json_FOUND)
-    message(FATAL_ERROR "Se requiere nlohmann_json 3.11+ o habilitar FREELECTRON_USE_FETCHCONTENT")
+    message(FATAL_ERROR "Se requiere nlohmann_json 3.11+ o habilitar FREELECTRONICS_USE_FETCHCONTENT")
 endif()
 
-if(FREELECTRON_BUILD_TESTS)
+if(FREELECTRONICS_BUILD_TESTS)
     find_package(GTest QUIET)
-    if(NOT GTest_FOUND AND FREELECTRON_USE_FETCHCONTENT)
+    if(NOT GTest_FOUND AND FREELECTRONICS_USE_FETCHCONTENT)
         message(STATUS "GTest no encontrado; obteniendo con FetchContent")
         FetchContent_Declare(googletest
             URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.tar.gz
@@ -36,7 +36,7 @@ if(FREELECTRON_BUILD_TESTS)
         set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
         FetchContent_MakeAvailable(googletest)
     elseif(NOT GTest_FOUND)
-        message(FATAL_ERROR "Se requiere GTest o habilitar FREELECTRON_USE_FETCHCONTENT")
+        message(FATAL_ERROR "Se requiere GTest o habilitar FREELECTRONICS_USE_FETCHCONTENT")
     endif()
 endif()
 
@@ -50,34 +50,34 @@ find_library(NGSPICE_LIBRARY
     HINTS ${CMAKE_PREFIX_PATH}
     PATH_SUFFIXES lib lib/x86_64-linux-gnu
 )
-set(FREELECTRON_SPICE_AVAILABLE OFF)
+set(FREELECTRONICS_SPICE_AVAILABLE OFF)
 if(NGSPICE_INCLUDE_DIR AND NGSPICE_LIBRARY)
-    set(FREELECTRON_SPICE_AVAILABLE ON)
-elseif(FREELECTRON_REQUIRE_NGSPICE)
+    set(FREELECTRONICS_SPICE_AVAILABLE ON)
+elseif(FREELECTRONICS_REQUIRE_NGSPICE)
     message(FATAL_ERROR
         "No se encontró libngspice (headers y librería compartida).\n"
         "  Linux: sudo apt install libngspice0-dev  o  -DCMAKE_PREFIX_PATH=<prefix>\n"
         "  Windows/macOS: instalar ngspice y pasar -DCMAKE_PREFIX_PATH=<prefix>\n"
-        "  Para compilar sin SPICE: -DFREELECTRON_REQUIRE_NGSPICE=OFF")
+        "  Para compilar sin SPICE: -DFREELECTRONICS_REQUIRE_NGSPICE=OFF")
 else()
     message(STATUS "libngspice no encontrado: se compila el stub (sin simulación SPICE)")
 endif()
 
-set(FREELECTRON_GUI_AVAILABLE OFF)
-if(FREELECTRON_BUILD_GUI)
+set(FREELECTRONICS_GUI_AVAILABLE OFF)
+if(FREELECTRONICS_BUILD_GUI)
     find_package(Qt6 6.2 COMPONENTS Widgets QUIET)
     if(Qt6_FOUND)
-        set(FREELECTRON_GUI_AVAILABLE ON)
+        set(FREELECTRONICS_GUI_AVAILABLE ON)
         message(STATUS "Qt6: ${Qt6_VERSION}")
     else()
-        message(STATUS "Qt6 no encontrado: se deshabilita freelectronic-gui "
+        message(STATUS "Qt6 no encontrado: se deshabilita freelectronics-gui "
                        "(instalar qt6-base-dev o pasar -DCMAKE_PREFIX_PATH=<prefix>)")
     endif()
 endif()
 
-option(FREELECTRON_ENABLE_SIMAVR "Habilitar el backend de emulación AVR (simavr)" ON)
-set(FREELECTRON_SIMAVR_AVAILABLE OFF)
-if(FREELECTRON_ENABLE_SIMAVR)
+option(FREELECTRONICS_ENABLE_SIMAVR "Habilitar el backend de emulación AVR (simavr)" ON)
+set(FREELECTRONICS_SIMAVR_AVAILABLE OFF)
+if(FREELECTRONICS_ENABLE_SIMAVR)
     find_path(SIMAVR_INCLUDE_DIR
         NAMES simavr/sim_avr.h
         HINTS ${CMAKE_PREFIX_PATH}
@@ -93,7 +93,7 @@ if(FREELECTRON_ENABLE_SIMAVR)
         PATHS /lib/x86_64-linux-gnu /usr/lib/x86_64-linux-gnu
     )
     if(SIMAVR_INCLUDE_DIR AND SIMAVR_LIBRARY AND ELF_LIBRARY)
-        set(FREELECTRON_SIMAVR_AVAILABLE ON)
+        set(FREELECTRONICS_SIMAVR_AVAILABLE ON)
         message(STATUS "simavr: ${SIMAVR_LIBRARY}")
     else()
         message(STATUS "simavr no encontrado; Sprint 3 se deshabilita "

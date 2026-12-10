@@ -9,7 +9,7 @@
 #include <string_view>
 #include <vector>
 
-namespace freelectronic {
+namespace freelectronics {
 
 /// Cambio de nivel en un pin digital del MCU, con marca de tiempo cycle-accurate.
 struct PinTransition {
@@ -43,4 +43,4 @@ public:
     virtual double current_time_s() const = 0;
 };
 
-}  // namespace freelectronic
+}  // namespace freelectronics

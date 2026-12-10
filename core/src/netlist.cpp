@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/netlist.hpp"
+#include "freelectronics/netlist.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -11,7 +11,7 @@
 #include <optional>
 #include <set>
 
-namespace freelectronic {
+namespace freelectronics {
 namespace {
 
 std::string sanitize_impl(std::string_view text, bool lowercase) {
@@ -148,7 +148,7 @@ NetlistResult generate_netlist(const Circuit& circuit) {
 
     // 3. Emitir elementos.
     std::vector<std::string> lines;
-    lines.push_back("* freelectronic " + circuit.generator + " schema " + circuit.schema_version);
+    lines.push_back("* freelectronics " + circuit.generator + " schema " + circuit.schema_version);
     lines.push_back("* project: " + circuit.name);
 
     auto terminal = [&](const Component& component, std::string_view canonical,
@@ -299,4 +299,4 @@ NetlistResult generate_netlist(const Circuit& circuit) {
     return result;
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/coordinator.hpp"
+#include "freelectronics/coordinator.hpp"
 
-#include "freelectronic/netlist.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/netlist.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <algorithm>
 #include <cctype>
@@ -12,7 +12,7 @@
 #include <format>
 #include <sstream>
 
-namespace freelectronic {
+namespace freelectronics {
 namespace {
 
 std::string spice_identifier(std::string_view text) {
@@ -181,4 +181,4 @@ CoSimulationResult Coordinator::run(double duration_s, double step_s) {
     return result;
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

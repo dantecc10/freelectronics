@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic_mcp/catalog.hpp"
+#include "freelectronics_mcp/catalog.hpp"
 
 #include <cstdlib>
 #include <fstream>
 #include <optional>
 
-#ifndef FREELECTRON_CATALOG_PATH
-    #define FREELECTRON_CATALOG_PATH ""
+#ifndef FREELECTRONICS_CATALOG_PATH
+    #define FREELECTRONICS_CATALOG_PATH ""
 #endif
 
-namespace freelectronic::mcp {
+namespace freelectronics::mcp {
 namespace {
 
 std::optional<Json>& cached_catalog() {
@@ -21,13 +21,13 @@ std::optional<Json>& cached_catalog() {
 
 std::vector<std::filesystem::path> catalog_candidates() {
     std::vector<std::filesystem::path> candidates;
-    if (const char* env = std::getenv("FREELECTRON_CATALOG_PATH")) {
+    if (const char* env = std::getenv("FREELECTRONICS_CATALOG_PATH")) {
         candidates.emplace_back(env);
     }
-    candidates.emplace_back(FREELECTRON_CATALOG_PATH);
+    candidates.emplace_back(FREELECTRONICS_CATALOG_PATH);
     candidates.emplace_back("library/catalog.json");
     candidates.emplace_back("../library/catalog.json");
-    candidates.emplace_back("/usr/share/freelectronic/catalog.json");
+    candidates.emplace_back("/usr/share/freelectronics/catalog.json");
     return candidates;
 }
 
@@ -60,7 +60,7 @@ Json load_catalog(std::string* error) {
     }
 
     if (error != nullptr) {
-        *error = "no se encontró library/catalog.json (usa FREELECTRON_CATALOG_PATH)";
+        *error = "no se encontró library/catalog.json (usa FREELECTRONICS_CATALOG_PATH)";
     }
     return Json::object();
 }
@@ -129,4 +129,4 @@ std::vector<std::string> validate_params(const std::string& type, const Json& pa
     return errors;
 }
 
-}  // namespace freelectronic::mcp
+}  // namespace freelectronics::mcp

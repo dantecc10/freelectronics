@@ -3,12 +3,12 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
+#include "freelectronics/circuit.hpp"
 
 #include <string>
 #include <vector>
 
-namespace freelectronic {
+namespace freelectronics {
 
 struct NetlistResult {
     std::string deck;
@@ -26,4 +26,4 @@ NetlistResult generate_netlist(const Circuit& circuit);
 /// Nombre de nodo SPICE para una red (GND -> "0").
 std::string node_name(std::string_view net_name);
 
-}  // namespace freelectronic
+}  // namespace freelectronics

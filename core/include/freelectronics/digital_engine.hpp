@@ -3,15 +3,15 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <map>
 #include <string>
 #include <utility>
 #include <vector>
 
-namespace freelectronic {
+namespace freelectronics {
 
 /// Motor de lógica combinacional para compuertas 74XX/CMOS (fase 1: sin retardo).
 class DigitalEngine {
@@ -54,4 +54,4 @@ private:
 /// Tipos de componente lógico reconocidos por el catálogo.
 bool is_logic_gate(std::string_view type);
 
-}  // namespace freelectronic
+}  // namespace freelectronics

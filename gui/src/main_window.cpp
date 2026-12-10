@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic_gui/main_window.hpp"
+#include "freelectronics_gui/main_window.hpp"
 
-#include "freelectronic/netlist.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/netlist.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <QAction>
 #include <QDockWidget>
@@ -21,10 +21,10 @@
 
 #include <format>
 
-namespace freelectronic::gui {
+namespace freelectronics::gui {
 
 MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
-    setWindowTitle(QStringLiteral("freelectronic"));
+    setWindowTitle(QStringLiteral("freelectronics"));
     resize(1100, 720);
 
     scene_ = new CircuitScene(this);
@@ -60,7 +60,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     connect(run_mcp_action, &QAction::triggered, this, &MainWindow::run_via_mcp);
 
     auto* help_menu = menuBar()->addMenu(QStringLiteral("&Ayuda"));
-    auto* about_action = help_menu->addAction(QStringLiteral("&Acerca de freelectronic"));
+    auto* about_action = help_menu->addAction(QStringLiteral("&Acerca de freelectronics"));
     connect(about_action, &QAction::triggered, this, &MainWindow::about);
 
     auto* toolbar = addToolBar(QStringLiteral("Principal"));
@@ -70,7 +70,7 @@ MainWindow::MainWindow(QWidget* parent) : QMainWindow(parent) {
     toolbar->addAction(run_action);
     toolbar->addAction(run_mcp_action);
 
-    log(QStringLiteral("freelectronic listo. Abrir un .circuit.json para comenzar."));
+    log(QStringLiteral("freelectronics listo. Abrir un .circuit.json para comenzar."));
 }
 
 void MainWindow::log(const QString& message) {
@@ -91,9 +91,14 @@ void MainWindow::open_circuit() {
     if (path.isEmpty()) {
         return;
     }
+    open_circuit_file(path);
+}
+
+bool MainWindow::open_circuit_file(const QString& path) {
     try {
         circuit_ = std::make_unique<Circuit>(Circuit::load(path.toStdString()));
         scene_->set_circuit(*circuit_);
+        view_->fitInView(scene_->sceneRect(), Qt::KeepAspectRatio);
         status_->setText(path);
         log(QStringLiteral("Cargado: %1 (%2 componentes, %3 redes)")
                 .arg(path)
@@ -106,8 +111,10 @@ void MainWindow::open_circuit() {
             log(error.isEmpty() ? QStringLiteral("Circuito sincronizado con MCP")
                                 : QStringLiteral("MCP: ") + error);
         }
+        return true;
     } catch (const std::exception& e) {
         QMessageBox::warning(this, QStringLiteral("Error"), QString::fromStdString(e.what()));
+        return false;
     }
 }
 
@@ -171,7 +178,7 @@ void MainWindow::connect_mcp() {
         return;
     }
     const QString program = QFileDialog::getOpenFileName(
-        this, QStringLiteral("Ruta a freelectronic-mcp"), QString(),
+        this, QStringLiteral("Ruta a freelectronics-mcp"), QString(),
         QStringLiteral("Ejecutables (*);;Todos (*)"));
     if (program.isEmpty()) {
         return;
@@ -181,7 +188,7 @@ void MainWindow::connect_mcp() {
                              QStringLiteral("No se pudo iniciar el servidor MCP"));
         return;
     }
-    log(QStringLiteral("Conectado a freelectronic-mcp"));
+    log(QStringLiteral("Conectado a freelectronics-mcp"));
 }
 
 void MainWindow::run_via_mcp() {
@@ -196,7 +203,7 @@ void MainWindow::run_via_mcp() {
         QMessageBox::warning(this, QStringLiteral("Error MCP"), error);
         return;
     }
-    const auto state = mcp_.read_resource("freelectronic://circuit/state", &error);
+    const auto state = mcp_.read_resource("freelectronics://circuit/state", &error);
     if (!error.isEmpty()) {
         QMessageBox::warning(this, QStringLiteral("Error MCP"), error);
         return;
@@ -208,12 +215,12 @@ void MainWindow::run_via_mcp() {
 }
 
 void MainWindow::about() {
-    QMessageBox::about(this, QStringLiteral("Acerca de freelectronic"),
-        QStringLiteral("freelectronic 0.1.0\n\n"
+    QMessageBox::about(this, QStringLiteral("Acerca de freelectronics"),
+        QStringLiteral("freelectronics 0.1.0\n\n"
                        "Suite libre de simulación electrónica mixta (SPICE + MCU)\n"
                        "con servidor MCP integrado.\n\n"
                        "Licencia GPL-3.0-or-later\n"
                        "Copyright (C) 2026 Dante Castelán Carpinteyro"));
 }
 
-}  // namespace freelectronic::gui
+}  // namespace freelectronics::gui

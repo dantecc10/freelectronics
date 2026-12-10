@@ -1,7 +1,7 @@
 {
-  "generator": "freelectronic",
+  "generator": "freelectronics",
   "schema_version": "1.0.0",
-  "title": "freelectronic component catalog",
+  "title": "freelectronics component catalog",
   "description": "Esquema declarativo de componentes soportados, pines exactos y parámetros físicos válidos.",
   "components": {
     "dc_source": {

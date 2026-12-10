@@ -59,8 +59,8 @@ jobs:
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_TOOLCHAIN_FILE="$VCPKG_TOOLCHAIN" \
-            -DFREELECTRON_REQUIRE_NGSPICE=${{ matrix.require_spice }} \
-            -DFREELECTRON_ENABLE_SIMAVR=${{ matrix.enable_simavr }}
+            -DFREELECTRONICS_REQUIRE_NGSPICE=${{ matrix.require_spice }} \
+            -DFREELECTRONICS_ENABLE_SIMAVR=${{ matrix.enable_simavr }}
 
       - name: Build
         shell: bash

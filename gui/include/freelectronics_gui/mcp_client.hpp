@@ -3,7 +3,7 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
+#include "freelectronics/circuit.hpp"
 
 #include <QObject>
 #include <QString>
@@ -12,9 +12,9 @@
 
 class QProcess;
 
-namespace freelectronic::gui {
+namespace freelectronics::gui {
 
-/// Cliente mínimo del servidor freelectronic-mcp sobre stdio (JSON-RPC 2.0).
+/// Cliente mínimo del servidor freelectronics-mcp sobre stdio (JSON-RPC 2.0).
 class McpClient : public QObject {
     Q_OBJECT
 
@@ -35,4 +35,4 @@ private:
     int next_id_ = 1;
 };
 
-}  // namespace freelectronic::gui
+}  // namespace freelectronics::gui

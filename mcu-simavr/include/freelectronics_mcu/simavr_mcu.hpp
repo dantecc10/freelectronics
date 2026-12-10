@@ -3,12 +3,12 @@
 
 #pragma once
 
-#include "freelectronic/mcu_interface.hpp"
+#include "freelectronics/mcu_interface.hpp"
 
 #include <memory>
 #include <string>
 
-namespace freelectronic::mcu {
+namespace freelectronics::mcu {
 
 /// Backend de emulación AVR basado en simavr (AVR / ATmega328P).
 class SimAvrMcu final : public McuInterface {
@@ -33,4 +33,4 @@ private:
     std::unique_ptr<Impl> impl_;
 };
 
-}  // namespace freelectronic::mcu
+}  // namespace freelectronics::mcu

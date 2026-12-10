@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include <vector>
 
-namespace freelectronic {
+namespace freelectronics {
 
 struct SimulationResult {
     bool ok = false;
@@ -33,7 +33,7 @@ public:
     SpiceEngine(SpiceEngine&&) noexcept;
     SpiceEngine& operator=(SpiceEngine&&) noexcept;
 
-    /// Ruta explícita; si está vacía se busca en FREELECTRON_NGSPICE_LIBRARY y en el sistema.
+    /// Ruta explícita; si está vacía se busca en FREELECTRONICS_NGSPICE_LIBRARY y en el sistema.
     void set_library_path(std::filesystem::path path);
 
     /// Carga la librería y enlaza los símbolos. Idempotente.
@@ -53,4 +53,4 @@ private:
     Impl* impl_;
 };
 
-}  // namespace freelectronic
+}  // namespace freelectronics

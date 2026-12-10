@@ -12,7 +12,7 @@
 #include <string_view>
 #include <vector>
 
-namespace freelectronic {
+namespace freelectronics {
 
 using Json = nlohmann::json;
 
@@ -62,7 +62,7 @@ struct SimSettings {
 /// Única fuente de verdad de un proyecto: .circuit.json.
 class Circuit {
 public:
-    std::string generator = "freelectronic";
+    std::string generator = "freelectronics";
     std::string schema_version = "1.0.0";
     std::string name;
     SimSettings sim_settings;
@@ -99,4 +99,4 @@ void from_json(const Json& j, Net& net);
 void from_json(const Json& j, Probe& probe);
 void from_json(const Json& j, SimSettings& settings);
 
-}  // namespace freelectronic
+}  // namespace freelectronics

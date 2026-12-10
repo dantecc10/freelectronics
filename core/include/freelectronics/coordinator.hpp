@@ -3,16 +3,16 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic/mcu_interface.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics/mcu_interface.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
 
-namespace freelectronic {
+namespace freelectronics {
 
 /// Asocia un emulador de MCU a un componente del circuito y a sus redes.
 struct McuBinding {
@@ -52,4 +52,4 @@ private:
     std::string last_deck_;
 };
 
-}  // namespace freelectronic
+}  // namespace freelectronics

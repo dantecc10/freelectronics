@@ -7,7 +7,7 @@
 #include <filesystem>
 #include <string>
 
-namespace freelectronic {
+namespace freelectronics {
 
 /// Abstracción única sobre dlopen/LoadLibrary para cargar libngspice y plugins.
 class DynamicLibrary {
@@ -44,4 +44,4 @@ private:
     std::string error_;
 };
 
-}  // namespace freelectronic
+}  // namespace freelectronics

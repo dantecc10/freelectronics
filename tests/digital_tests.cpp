@@ -3,8 +3,8 @@
 
 #include <gtest/gtest.h>
 
-#include "freelectronic/digital_engine.hpp"
-#include "freelectronic_mcp/server.hpp"
+#include "freelectronics/digital_engine.hpp"
+#include "freelectronics_mcp/server.hpp"
 
 #include <array>
 #include <cctype>
@@ -13,8 +13,8 @@
 #include <string>
 #include <vector>
 
-using namespace freelectronic;
-using namespace freelectronic::mcp;
+using namespace freelectronics;
+using namespace freelectronics::mcp;
 
 namespace {
 
@@ -154,20 +154,20 @@ TEST(DigitalTest, CatalogExposesLogicGates) {
     Server server;
     const Json response = server.handle({{"jsonrpc", "2.0"}, {"id", 1},
                                          {"method", "resources/read"},
-                                         {"params", {{"uri", "freelectronic://catalog/components"}}}});
+                                         {"params", {{"uri", "freelectronics://catalog/components"}}}});
     const auto catalog = Json::parse(response.at("result").at("contents").at(0)
                                          .at("text").get<std::string>());
     EXPECT_TRUE(catalog.at("components").contains("logic.and"));
     EXPECT_EQ(catalog.at("components").at("logic.not").at("pins").at(1), "y");
 }
 
-#ifndef FREELECTRON_EXAMPLE_BCD
-    #define FREELECTRON_EXAMPLE_BCD ""
+#ifndef FREELECTRONICS_EXAMPLE_BCD
+    #define FREELECTRONICS_EXAMPLE_BCD ""
 #endif
 
 TEST(DigitalTest, ScheduledInputsAndPropagationDelay) {
     const Json j = Json::parse(R"({
-      "generator": "freelectronic", "schema_version": "1.0.0",
+      "generator": "freelectronics", "schema_version": "1.0.0",
       "metadata": { "name": "retardo", "sim_settings": { "logic_family": "TTL_5V" } },
       "components": [
         { "id": "IN", "type": "dc_source", "params": {
@@ -206,11 +206,11 @@ TEST(DigitalTest, ScheduledInputsAndPropagationDelay) {
     EXPECT_DOUBLE_EQ(low, 0.2);
 }
 
-#ifdef FREELECTRON_HAVE_SPICE
+#ifdef FREELECTRONICS_HAVE_SPICE
 
 TEST(DigitalTest, AnalogLoadsAndEsp32DividerFromRealCircuit) {
     Server server;
-    const auto path = std::filesystem::path(FREELECTRON_EXAMPLE_BCD);
+    const auto path = std::filesystem::path(FREELECTRONICS_EXAMPLE_BCD);
     ASSERT_TRUE(std::filesystem::exists(path)) << path.string();
 
     Json response = server.handle({{"jsonrpc", "2.0"}, {"id", 1},

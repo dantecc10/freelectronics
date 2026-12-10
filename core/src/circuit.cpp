@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-#include "freelectronic/circuit.hpp"
+#include "freelectronics/circuit.hpp"
 
 #include <algorithm>
 #include <fstream>
 #include <stdexcept>
 
-namespace freelectronic {
+namespace freelectronics {
 namespace {
 
 const Json& require(const Json& j, std::string_view key, std::string_view where) {
@@ -135,7 +135,7 @@ Circuit Circuit::from_json(const Json& j) {
     }
 
     Circuit circuit;
-    circuit.generator = j.value("generator", std::string("freelectronic"));
+    circuit.generator = j.value("generator", std::string("freelectronics"));
     circuit.schema_version = j.value("schema_version", std::string("1.0.0"));
 
     if (j.contains("metadata") && j.at("metadata").is_object()) {
@@ -276,4 +276,4 @@ std::vector<std::string> Circuit::net_names() const {
     return names;
 }
 
-}  // namespace freelectronic
+}  // namespace freelectronics

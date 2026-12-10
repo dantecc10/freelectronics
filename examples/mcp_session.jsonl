@@ -10,5 +10,5 @@
 {"jsonrpc":"2.0","id":10,"method":"tools/call","params":{"name":"net_connect","arguments":{"net_name":"MID","pins":["R1.2","R2.1"]}}}
 {"jsonrpc":"2.0","id":11,"method":"tools/call","params":{"name":"sim_run","arguments":{"duration_ms":1}}}
 {"jsonrpc":"2.0","id":12,"method":"tools/call","params":{"name":"probe_read","arguments":{"target":"MID","window_ms":0.1}}}
-{"jsonrpc":"2.0","id":13,"method":"resources/read","params":{"uri":"freelectronic://circuit/state"}}
-{"jsonrpc":"2.0","id":14,"method":"resources/read","params":{"uri":"freelectronic://catalog/components"}}
+{"jsonrpc":"2.0","id":13,"method":"resources/read","params":{"uri":"freelectronics://circuit/state"}}
+{"jsonrpc":"2.0","id":14,"method":"resources/read","params":{"uri":"freelectronics://catalog/components"}}

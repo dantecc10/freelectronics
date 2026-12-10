@@ -3,14 +3,14 @@
 
 #pragma once
 
-#include "freelectronic/circuit.hpp"
-#include "freelectronic/spice_engine.hpp"
+#include "freelectronics/circuit.hpp"
+#include "freelectronics/spice_engine.hpp"
 
 #include <filesystem>
 #include <string>
 #include <unordered_map>
 
-namespace freelectronic::mcp {
+namespace freelectronics::mcp {
 
 /// Estado compartido entre tools y resources del servidor MCP.
 struct Session {
@@ -26,4 +26,4 @@ struct Session {
     void reset_simulation();
 };
 
-}  // namespace freelectronic::mcp
+}  // namespace freelectronics::mcp
