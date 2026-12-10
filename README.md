@@ -22,7 +22,7 @@ El plan maestro de arquitectura está en [`sources/context.md`](sources/context.
 - [x] **Sprint 1 — Base CMake + grafo + SPICE headless** (completado)
 - [x] **Sprint 2 — Servidor MCP (7 tools + 2 resources)** (completado)
 - [x] **Sprint 3 — Co-simulación MCU (simavr / ATmega328P)** (completado)
-- [ ] Sprint 4 — GUI Qt6 y CI multiplataforma
+- [x] **Sprint 4 — GUI Qt6 y CI multiplataforma** (completado)
 
 ## Estructura
 
@@ -34,6 +34,8 @@ apps/freelectronic-sim/  CLI headless para cargar, traducir y simular circuitos
 mcp-server/              Servidor MCP (JSON-RPC 2.0 sobre stdio): tools y resources
 mcu-simavr/              Backend AVR (simavr) tras McuInterface
 firmware/blink/          Firmware blink para ATmega328P (fuente + .elf)
+gui/                     Aplicación Qt6 (QGraphicsView) con cliente MCP
+.github/workflows/       CI multiplataforma (Linux, Windows, macOS)
 library/catalog.json     Catálogo declarativo de componentes, pines y parámetros
 examples/                Circuitos y sesiones MCP de ejemplo
 tests/                   GoogleTest: modelo, netlist, SPICE real y servidor MCP
@@ -49,6 +51,10 @@ En Ubuntu/Pop!_OS: `sudo apt install libngspice0-dev`.
 
 Opcional (Sprint 3): `sudo apt install libsimavr-dev libelf-dev`. Sin simavr,
 el proyecto compila igual y solo se deshabilita la co-simulación MCU.
+
+Opcional (Sprint 4): `sudo apt install qt6-base-dev`. Sin Qt6 no se compila
+`freelectronic-gui`. Sin libngspice se puede forzar
+`-DFREELECTRON_REQUIRE_NGSPICE=OFF` y el core usa un stub sin simulación.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
@@ -157,6 +163,25 @@ avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -Os \
   -I<simavr>/include/simavr/avr -o firmware/blink/blink.elf \
   firmware/blink/blink.c
 ```
+
+## Interfaz gráfica y CI (Sprint 4)
+
+`freelectronic-gui` usa Qt6 Widgets con `QGraphicsView`:
+
+- Abrir/guardar `.circuit.json` y renderizar componentes, pines y cables.
+- Simulación local y coloreado de redes según el voltaje; LEDs encendidos/apagados.
+- Conexión al servidor MCP por `QProcess` (JSON-RPC 2.0 por stdio): sincroniza
+  el circuito con `project_load_or_create`, ejecuta `sim_run` y lee
+  `freelectronic://circuit/state` para reflejar el estado en vivo.
+
+```bash
+QT_QPA_PLATFORM=offscreen build/gui/freelectronic-gui   # modo sin pantalla
+```
+
+El workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) compila
+y ejecuta `ctest` en Ubuntu, Windows y macOS con vcpkg. En Windows/macOS, donde
+no hay ngspice/simavr del sistema, se usa el stub (`FREELECTRON_REQUIRE_NGSPICE=OFF`)
+y se deshabilita el backend AVR; las pruebas del núcleo, red y MCP siguen corriendo.
 
 ## Licencia
 
