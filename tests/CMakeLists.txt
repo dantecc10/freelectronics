@@ -1,18 +1,22 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
 
-add_executable(freelectronic-tests
+set(FREELECTRON_TEST_SOURCES
     circuit_tests.cpp
     netlist_tests.cpp
-    spice_engine_tests.cpp
     mcp_tests.cpp
 )
+if(FREELECTRON_SPICE_AVAILABLE)
+    list(APPEND FREELECTRON_TEST_SOURCES spice_engine_tests.cpp)
+endif()
+
+add_executable(freelectronic-tests ${FREELECTRON_TEST_SOURCES})
 
 target_link_libraries(freelectronic-tests
     PRIVATE freelectronic::core freelectronic::mcp-core GTest::gtest_main
 )
 
-if(FREELECTRON_SIMAVR_AVAILABLE)
+if(FREELECTRON_SIMAVR_AVAILABLE AND FREELECTRON_SPICE_AVAILABLE)
     target_sources(freelectronic-tests PRIVATE mcu_tests.cpp)
     target_link_libraries(freelectronic-tests PRIVATE freelectronic::mcu-simavr)
     target_compile_definitions(freelectronic-tests PRIVATE

@@ -143,6 +143,8 @@ TEST(McpTest, ComponentUpsertValidatesCatalog) {
     EXPECT_FALSE(tool_payload(result).at("created").get<bool>());
 }
 
+#ifdef FREELECTRON_HAVE_SPICE
+
 TEST(McpTest, SimRunAndProbeReadReturnElectricalMetrics) {
     Server server;
     build_divider(server);
@@ -173,6 +175,8 @@ TEST(McpTest, ProbeReadHonoursWindowAndPinTargets) {
     EXPECT_LT(probe.at("sample_count").get<unsigned>(), 200);
     EXPECT_NEAR(probe.at("max_v").get<double>(), 3.75, 0.01);
 }
+
+#endif
 
 TEST(McpTest, NetDisconnectRemovesOnlyRequestedPins) {
     Server server;
