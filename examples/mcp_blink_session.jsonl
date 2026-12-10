@@ -1,0 +1,5 @@
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"project_load_or_create","arguments":{"path":"./blink_led.circuit.json","create_if_missing":false}}}
+{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"mcu_flash","arguments":{"component_id":"U1","firmware_path":"./firmware/blink/blink.elf"}}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"sim_run","arguments":{"duration_ms":30}}}
+{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"probe_read","arguments":{"target":"NET_LED","window_ms":30}}}
+{"jsonrpc":"2.0","id":5,"method":"resources/read","params":{"uri":"freelectronic://circuit/state"}}

@@ -1,0 +1,36 @@
+{
+  "generator": "freelectronic",
+  "schema_version": "1.0.0",
+  "metadata": {
+    "name": "blink_atmega328p",
+    "sim_settings": { "step_us": 1.0, "logic_family": "CMOS_5V" }
+  },
+  "components": [
+    {
+      "id": "U1",
+      "type": "mcu.atmega328p",
+      "params": { "clock_hz": 16000000 },
+      "ui": { "x": 100, "y": 200, "rotation": 0 }
+    },
+    {
+      "id": "R1",
+      "type": "resistor",
+      "params": { "ohms": 330 },
+      "ui": { "x": 350, "y": 200, "rotation": 0 }
+    },
+    {
+      "id": "D1",
+      "type": "led",
+      "params": { "color": "red", "vf": 1.8, "if_max": 0.02 },
+      "ui": { "x": 520, "y": 200, "rotation": 90 }
+    }
+  ],
+  "nets": [
+    { "name": "NET_LED", "pins": ["U1.PB5", "R1.1"] },
+    { "name": "NET_ANODE", "pins": ["R1.2", "D1.anode"] },
+    { "name": "GND", "pins": ["D1.cathode"] }
+  ],
+  "probes": [
+    { "id": "P_LED", "target": "NET_LED", "type": "mixed" }
+  ]
+}
