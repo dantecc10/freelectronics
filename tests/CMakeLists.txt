@@ -27,6 +27,7 @@ endif()
 
 target_compile_definitions(freelectronic-tests PRIVATE
     FREELECTRON_TEST_NGSPICE_LIBRARY="${NGSPICE_LIBRARY}"
+    FREELECTRON_EXAMPLE_BCD="${CMAKE_SOURCE_DIR}/examples/bcd_7seg.circuit.json"
 )
 
 target_compile_options(freelectronic-tests PRIVATE

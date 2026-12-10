@@ -3,6 +3,7 @@
 
 #include <gtest/gtest.h>
 
+#include "freelectronic/digital_engine.hpp"
 #include "freelectronic_mcp/server.hpp"
 
 #include <array>
@@ -159,3 +160,93 @@ TEST(DigitalTest, CatalogExposesLogicGates) {
     EXPECT_TRUE(catalog.at("components").contains("logic.and"));
     EXPECT_EQ(catalog.at("components").at("logic.not").at("pins").at(1), "y");
 }
+
+#ifndef FREELECTRON_EXAMPLE_BCD
+    #define FREELECTRON_EXAMPLE_BCD ""
+#endif
+
+TEST(DigitalTest, ScheduledInputsAndPropagationDelay) {
+    const Json j = Json::parse(R"({
+      "generator": "freelectronic", "schema_version": "1.0.0",
+      "metadata": { "name": "retardo", "sim_settings": { "logic_family": "TTL_5V" } },
+      "components": [
+        { "id": "IN", "type": "dc_source", "params": {
+            "voltage": 0.0,
+            "schedule": [ { "t_us": 100.0, "voltage": 5.0 } ] } },
+        { "id": "G1", "type": "logic.not", "params": { "delay_ns": 50.0 } }
+      ],
+      "nets": [
+        { "name": "IN_N", "pins": ["IN.pos", "G1.a"] },
+        { "name": "OUT_N", "pins": ["G1.y"] },
+        { "name": "GND", "pins": ["IN.neg"] }
+      ],
+      "probes": []
+    })");
+    const Circuit circuit = Circuit::from_json(j);
+    const DigitalEngine engine(circuit);
+    const auto result = engine.run_timed(0.0002, 1e-9);
+
+    ASSERT_TRUE(result.ok) << result.error;
+    EXPECT_GT(result.event_count, 2);
+
+    const auto in = result.waveforms.at("IN_N");
+    ASSERT_EQ(in.size(), 2);
+    EXPECT_NEAR(in[1].first, 100e-6, 1e-9);
+    EXPECT_TRUE(in[1].second);
+
+    const auto out = result.waveforms.at("OUT_N");
+    ASSERT_GE(out.size(), 2);
+    EXPECT_NEAR(out[1].first, 50e-9, 1e-12);   // retardo inicial del inversor
+    EXPECT_TRUE(out[1].second);
+    EXPECT_NEAR(out.back().first, 100e-6 + 50e-9, 1e-12);
+    EXPECT_FALSE(out.back().second);
+
+    const auto [high, low] = engine.voltage_levels();
+    EXPECT_DOUBLE_EQ(high, 3.5);
+    EXPECT_DOUBLE_EQ(low, 0.2);
+}
+
+#ifdef FREELECTRON_HAVE_SPICE
+
+TEST(DigitalTest, AnalogLoadsAndEsp32DividerFromRealCircuit) {
+    Server server;
+    const auto path = std::filesystem::path(FREELECTRON_EXAMPLE_BCD);
+    ASSERT_TRUE(std::filesystem::exists(path)) << path.string();
+
+    Json response = server.handle({{"jsonrpc", "2.0"}, {"id", 1},
+                                   {"method", "tools/call"},
+                                   {"params", {{"name", "project_load_or_create"},
+                                               {"arguments", {{"path", path.string()},
+                                                              {"create_if_missing", false}}}}}});
+    ASSERT_FALSE(response.at("result").value("isError", false)) << response.dump();
+
+    response = server.handle({{"jsonrpc", "2.0"}, {"id", 2},
+                              {"method", "tools/call"},
+                              {"params", {{"name", "sim_run"},
+                                          {"arguments", {{"duration_ms", 1.0}}}}}});
+    ASSERT_FALSE(response.at("result").value("isError", false)) << response.dump();
+    const auto summary = payload(response.at("result"));
+    EXPECT_GT(summary.at("digital_events").get<unsigned>(), 10);
+
+    std::string lit;
+    for (const char segment : std::string("ABCDEFG")) {
+        response = server.handle({{"jsonrpc", "2.0"}, {"id", 3},
+                                  {"method", "tools/call"},
+                                  {"params", {{"name", "probe_read"},
+                                              {"arguments", {{"target", "SEG_" + std::string(1, segment)}}}}}});
+        const auto probe = payload(response.at("result"));
+        if (probe.at("logic_state") == "HIGH") {
+            lit.push_back(static_cast<char>(segment + 32));
+        }
+    }
+    EXPECT_EQ(lit, "acdfg");
+
+    response = server.handle({{"jsonrpc", "2.0"}, {"id", 4},
+                              {"method", "tools/call"},
+                              {"params", {{"name", "probe_read"},
+                                          {"arguments", {{"target", "ESP_A"}}}}}});
+    ASSERT_FALSE(response.at("result").value("isError", false)) << response.dump();
+    const auto divider = payload(response.at("result"));
+    EXPECT_NEAR(divider.at("max_v").get<double>(), 3.3, 0.3);
+}
+#endif
