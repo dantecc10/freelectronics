@@ -1,0 +1,11 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: freelectronic
+Upstream-Contact: Dante Castelán Carpinteyro
+
+Files: *
+Copyright: 2026 Dante Castelán Carpinteyro
+License: GPL-3.0-or-later
+
+Files: LICENSE
+Copyright: 2007 Free Software Foundation, Inc.
+License: GPL-3.0-or-later

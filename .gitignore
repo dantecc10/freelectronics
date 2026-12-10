@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Dante Castelán Carpinteyro
+
+build/
+build-*/
+out/
+cmake-build-*/
+vcpkg_installed/
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+*.exe
+.DS_Store
