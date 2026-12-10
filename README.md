@@ -21,7 +21,7 @@ El plan maestro de arquitectura está en [`sources/context.md`](sources/context.
 
 - [x] **Sprint 1 — Base CMake + grafo + SPICE headless** (completado)
 - [x] **Sprint 2 — Servidor MCP (7 tools + 2 resources)** (completado)
-- [ ] Sprint 3 — Co-simulación MCU (simavr / ATmega328P)
+- [x] **Sprint 3 — Co-simulación MCU (simavr / ATmega328P)** (completado)
 - [ ] Sprint 4 — GUI Qt6 y CI multiplataforma
 
 ## Estructura
@@ -32,6 +32,8 @@ core/                    Librería estática freelectronic-core (cero dependenci
   src/                     Implementación
 apps/freelectronic-sim/  CLI headless para cargar, traducir y simular circuitos
 mcp-server/              Servidor MCP (JSON-RPC 2.0 sobre stdio): tools y resources
+mcu-simavr/              Backend AVR (simavr) tras McuInterface
+firmware/blink/          Firmware blink para ATmega328P (fuente + .elf)
 library/catalog.json     Catálogo declarativo de componentes, pines y parámetros
 examples/                Circuitos y sesiones MCP de ejemplo
 tests/                   GoogleTest: modelo, netlist, SPICE real y servidor MCP
@@ -44,6 +46,9 @@ library/                 (Sprint 4)
 
 Requisitos: CMake ≥ 3.24, compilador con C++20 y **libngspice** compartida.
 En Ubuntu/Pop!_OS: `sudo apt install libngspice0-dev`.
+
+Opcional (Sprint 3): `sudo apt install libsimavr-dev libelf-dev`. Sin simavr,
+el proyecto compila igual y solo se deshabilita la co-simulación MCU.
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
@@ -125,6 +130,33 @@ sonda) en [`examples/mcp_session.jsonl`](examples/mcp_session.jsonl).
 | `ground` | — | `node` |
 
 La red llamada `GND` (o `ground`, `0`, `VSS`) se traduce al nodo SPICE `0`.
+
+## Co-simulación MCU (Sprint 3)
+
+`McuInterface` (`core/include/freelectronic/mcu_interface.hpp`) abstrae el
+emulador; `SimAvrMcu` (`mcu-simavr/`) lo implementa con simavr. El
+`Coordinator` avanza el CPU en pasos de Δt, captura los cambios de PORTx y
+inyecta cada salida digital en el deck SPICE como una fuente **PWL con
+escalones** y una resistencia interna de 25 Ω. Las entradas se muestrean al
+finalizar y se entregan a la sonda y al resource `circuit/state`.
+
+Ejemplo: blink en ATmega328P con resistencia y LED:
+
+```bash
+# Con el servidor MCP, desde la raíz del repo:
+build-sprint3/mcp-server/freelectronic-mcp < examples/mcp_blink_session.jsonl
+```
+
+Resultado esperado: `mcu_transitions=4` y la sonda `NET_LED` conmuta a
+~4.77 V / ~0 V a **50 Hz** (10 ms encendido, 10 ms apagado).
+
+Para recompilar el firmware (requiere toolchain AVR):
+
+```bash
+avr-gcc -mmcu=atmega328p -DF_CPU=16000000UL -Os \
+  -I<simavr>/include/simavr/avr -o firmware/blink/blink.elf \
+  firmware/blink/blink.c
+```
 
 ## Licencia
 
