@@ -211,16 +211,6 @@ struct SpiceEngine::Impl {
     }
 };
 
-const std::vector<double>* SimulationResult::vector(std::string_view name) const {
-    const auto it = vectors.find(std::string(name));
-    return it == vectors.end() ? nullptr : &it->second;
-}
-
-std::vector<double> SimulationResult::time() const {
-    const auto* values = vector("time");
-    return values != nullptr ? *values : std::vector<double>{};
-}
-
 SpiceEngine::SpiceEngine() : impl_(&Impl::shared()) {}
 
 SpiceEngine::SpiceEngine(SpiceEngine&&) noexcept = default;

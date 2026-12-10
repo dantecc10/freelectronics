@@ -50,13 +50,30 @@ find_library(NGSPICE_LIBRARY
     HINTS ${CMAKE_PREFIX_PATH}
     PATH_SUFFIXES lib lib/x86_64-linux-gnu
 )
-if(NOT NGSPICE_INCLUDE_DIR OR NOT NGSPICE_LIBRARY)
+set(FREELECTRON_SPICE_AVAILABLE OFF)
+if(NGSPICE_INCLUDE_DIR AND NGSPICE_LIBRARY)
+    set(FREELECTRON_SPICE_AVAILABLE ON)
+elseif(FREELECTRON_REQUIRE_NGSPICE)
     message(FATAL_ERROR
-        "No se encontró libngspice (Headers y librería compartida).\n"
+        "No se encontró libngspice (headers y librería compartida).\n"
         "  Linux: sudo apt install libngspice0-dev  o  -DCMAKE_PREFIX_PATH=<prefix>\n"
-        "  Windows/macOS: instalar ngspice y pasar -DCMAKE_PREFIX_PATH=<prefix>")
+        "  Windows/macOS: instalar ngspice y pasar -DCMAKE_PREFIX_PATH=<prefix>\n"
+        "  Para compilar sin SPICE: -DFREELECTRON_REQUIRE_NGSPICE=OFF")
+else()
+    message(STATUS "libngspice no encontrado: se compila el stub (sin simulación SPICE)")
 endif()
-message(STATUS "libngspice: ${NGSPICE_LIBRARY}")
+
+set(FREELECTRON_GUI_AVAILABLE OFF)
+if(FREELECTRON_BUILD_GUI)
+    find_package(Qt6 6.2 COMPONENTS Widgets QUIET)
+    if(Qt6_FOUND)
+        set(FREELECTRON_GUI_AVAILABLE ON)
+        message(STATUS "Qt6: ${Qt6_VERSION}")
+    else()
+        message(STATUS "Qt6 no encontrado: se deshabilita freelectronic-gui "
+                       "(instalar qt6-base-dev o pasar -DCMAKE_PREFIX_PATH=<prefix>)")
+    endif()
+endif()
 
 option(FREELECTRON_ENABLE_SIMAVR "Habilitar el backend de emulación AVR (simavr)" ON)
 set(FREELECTRON_SIMAVR_AVAILABLE OFF)
