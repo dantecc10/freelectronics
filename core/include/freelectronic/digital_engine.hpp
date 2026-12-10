@@ -8,6 +8,7 @@
 
 #include <map>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace freelectronic {
@@ -27,6 +28,24 @@ public:
 
     /// Evalúa el grafo hasta punto fijo (máximo 1000 iteraciones).
     Result run(double step_s = 1e-6) const;
+
+    /// Forma de onda de una red: pares (tiempo_s, nivel).
+    using Waveform = std::vector<std::pair<double, bool>>;
+
+    /// Simulación de eventos discretos con retardos de propagación.
+    struct TimedResult {
+        bool ok = false;
+        std::string error;
+        double duration_s = 0.0;
+        std::size_t event_count = 0;
+        std::map<std::string, Waveform> waveforms;  ///< red -> cambios de nivel
+        SimulationResult simulation;                ///< time + v(red) escalonados
+    };
+
+    TimedResult run_timed(double duration_s, double step_s = 1e-9) const;
+
+    /// Niveles eléctricos según logic_family (TTL_5V -> 3.5/0.2 V).
+    std::pair<double, double> voltage_levels() const;
 
 private:
     Circuit circuit_;

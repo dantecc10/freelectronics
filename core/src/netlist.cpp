@@ -169,7 +169,8 @@ NetlistResult generate_netlist(const Circuit& circuit) {
         const std::string type = component.type;
 
         // Los MCU se modelan como fuentes PWL inyectadas por el Coordinator.
-        if (type == "ground" || type.rfind("mcu.", 0) == 0) {
+        if (type == "ground" || type.rfind("mcu.", 0) == 0 ||
+            type.rfind("logic.", 0) == 0) {
             continue;
         }
         if (type == "dc_source" || type == "voltage_source") {
