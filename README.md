@@ -31,6 +31,7 @@ core/                    Librería estática freelectronic-core (cero dependenci
   include/freelectronic/  circuit.hpp, netlist.hpp, spice_engine.hpp, dynamic_library.hpp
   src/                     Implementación
 apps/freelectronic-sim/  CLI headless para cargar, traducir y simular circuitos
+core/src/digital_engine.cpp  Motor lógico combinacional 74XX/CMOS
 mcp-server/              Servidor MCP (JSON-RPC 2.0 sobre stdio): tools y resources
 mcu-simavr/              Backend AVR (simavr) tras McuInterface
 firmware/blink/          Firmware blink para ATmega328P (fuente + .elf)
@@ -136,6 +137,26 @@ sonda) en [`examples/mcp_session.jsonl`](examples/mcp_session.jsonl).
 | `ground` | — | `node` |
 
 La red llamada `GND` (o `ground`, `0`, `VSS`) se traduce al nodo SPICE `0`.
+
+## Motor lógico 74XX (extensión)
+
+`DigitalEngine` evalua circuitos combinacionales puros con compuertas
+`logic.not`, `logic.and`, `logic.or`, `logic.xor`, `logic.nand` y `logic.nor`
+(hasta convergencia, máximo 1000 iteraciones). `sim_run` detecta este tipo de
+circuito y publica los niveles como vectores `v(red)`, de modo que `probe_read`
+y el resource `circuit/state` funcionan igual que con SPICE.
+
+Ejemplo real: el decodificador **BCD → 7 segmentos con 8 chips 74LS** del
+repositorio `digital-design` (29 compuertas, 33 componentes, 34 redes):
+
+```bash
+build/mcp-server/freelectronic-mcp < examples/mcp_bcd_7seg_session.jsonl
+# DIP 0101 → segmentos encendidos: acdfg (dígito 5)
+```
+
+La prueba `DigitalTest.BcdToSevenSegmentDecoderMatchesTruthTable` construye el
+mismo cableado vía tools MCP y verifica los **10 dígitos** contra la tabla de
+verdad de `project/verificar_decodificador.py`.
 
 ## Co-simulación MCU (Sprint 3)
 

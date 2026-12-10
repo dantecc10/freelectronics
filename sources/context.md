@@ -134,6 +134,20 @@ ESTADO: COMPLETADO. GUI Qt6 con QGraphicsView, render de componentes/redes/LEDs,
 
 ---
 
+## 10. Extensión: motor lógico 74XX
+
+Tras los 4 sprints se añadió `DigitalEngine` (`core/include/freelectronic/digital_engine.hpp`)
+para circuitos combinacionales puros (`logic.not`, `logic.and`, `logic.or`,
+`logic.xor`, `logic.nand`, `logic.nor`), integrado en `sim_run` como ruta alternativa
+a SPICE y expuesto a `probe_read` mediante vectores `v(red)` sintéticos.
+
+Validación realizada con el circuito complejo de `Repos/digital-design`:
+decodificador BCD → 7 segmentos con 8 integrados 74LS (29 compuertas), verificado
+para los 10 dígitos. Artefactos: `examples/bcd_7seg.circuit.json`,
+`examples/mcp_bcd_7seg_session.jsonl` y `tests/digital_tests.cpp`.
+
+---
+
 ## 9. Licenciamiento
 
 **freelectronic se distribuye bajo la GNU General Public License, versión 3
